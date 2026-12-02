@@ -61,14 +61,25 @@ eficiência computacional entre elas.
 Ao realizar um estudo comparativo entre diferentes arquiteturas de redes neurais, a escolha da
 escala paramétrica dos modelos é uma decisão metodológica crucial. Modelos com quantidades
 desproporcionais de parâmetros tendem a apresentar comportamentos distorcidos de precisão e
-tempo de inferência, o que impossibilita uma comparação direta do mérito das arquiteturas em
-si.
+tempo de inferência, o que impossibilita uma comparação direta do mérito das arquiteturas em si.
 
-Adotou-se exclusivamente a variante \textit{Small} (s) para a família YOLO, instanciada
-através dos pesos pré-treinados \texttt{yolov5s.pt}, \texttt{yolov8s.pt} e
-\texttt{yolo11s.pt}. Para os modelos SSD e Faster R-CNN, utilizou-se a configuração padrão
-(\texttt{DEFAULT}). Essa estruturação experimental atendeu a um rigoroso critério
-metodológico: isolar a eficiência arquitetural e anular o viés da disparidade paramétrica.
+Para a família YOLO, adotou-se exclusivamente a variante \textit{Small} (s), utilizando os
+pesos pré-treinados \texttt{yolov5s.pt}, \texttt{yolov8s.pt} e \texttt{yolo11s.pt}. Essa
+escolha buscou estabelecer um nível mínimo de complexidade que preservasse a capacidade
+representativa da arquitetura, evitando tanto as simplificações mais acentuadas das variantes
+\textit{Nano} (n) quanto a maior complexidade computacional das variantes superiores (m, l e x).
+Além disso, a utilização de uma mesma categoria de tamanho permitiu comparar diferentes gerações
+da arquitetura sob uma referência comum.
+
+Para os modelos SSD e Faster R-CNN, utilizaram-se os pesos pré-treinados disponibilizados como
+padrão pela biblioteca Torchvision (\texttt{DEFAULT}), visando preservar as implementações de
+referência das arquiteturas e favorecer a reprodutibilidade experimental.
+
+Dessa forma, as configurações foram definidas considerando as particularidades de cada família
+de modelos, buscando estabelecer condições experimentais equivalentes, sem desconsiderar as
+características e os requisitos específicos de cada arquitetura. Essa estruturação experimental
+atende a um rigoroso critério metodológico: isolar a eficiência arquitetural e minimizar o viés
+decorrente da disparidade paramétrica.
 
 % ------------------------------------------------------------
 % 4.3 Seleção e Pré-processamento dos Datasets
