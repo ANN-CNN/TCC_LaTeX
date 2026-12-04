@@ -9,6 +9,7 @@ pesquisa bibliográfica e pesquisa experimental, focando na comparação do dese
 arquiteturas de rede neural convolucional para detecção de objetos. O presente trabalho foi
 dividido em etapas, conforme o fluxograma na \autoref{fig:fluxograma}.
 
+%%%%%%%%%%%%%%%%%%%% Figure/Image Fluxograma starts here %%%%%%%%%%%%%%%%%%%%
 \begin{figure}[H]
 \caption{Diagrama do processo de desenvolvimento do TCC}
 \centering
@@ -16,6 +17,7 @@ dividido em etapas, conforme o fluxograma na \autoref{fig:fluxograma}.
 \fonte{Elaborado pelo autor (2025)}
 \label{fig:fluxograma}
 \end{figure}
+%%%%%%%%%%%%%%%%%%%% Figure/Image Fluxograma ends here %%%%%%%%%%%%%%%%%%%%
 
 
 % ------------------------------------------------------------
@@ -101,6 +103,7 @@ Visando adequar o volume da base original ao escopo da pesquisa, desenvolveu-se 
 \textit{pipeline} estruturado de pré-processamento. Esse processo metodológico foi dividido
 em etapas sequenciais, conforme o fluxograma ilustrado na \autoref{fig:dataset_fluxograma}:
 
+%%%%%%%%%%%%%%%%%%%% Figure/Image Pipeline Dataset starts here %%%%%%%%%%%%%%%%%%%%
 \begin{figure}[H]
     \caption{\textit{Pipeline} de pré-processamento do \textit{dataset} COCO 2017}
     \centering
@@ -108,65 +111,98 @@ em etapas sequenciais, conforme o fluxograma ilustrado na \autoref{fig:dataset_f
     \label{fig:dataset_fluxograma}
     \source{Autoria própria (2025).}
 \end{figure}
+%%%%%%%%%%%%%%%%%%%% Figure/Image Pipeline Dataset ends here %%%%%%%%%%%%%%%%%%%%
 
 % 4.3.1 Preparação do Ambiente
 \subsection{Preparação do Ambiente}
-Inicialização do ambiente de desenvolvimento, estruturação dos diretórios de trabalho
-e importação das bibliotecas essenciais para a manipulação de arquivos e processamento
-dos dados.
+O ambiente de desenvolvimento foi inicializado, os diretórios de trabalho foram estruturados
+e as bibliotecas necessárias à manipulação de arquivos e ao processamento dos dados foram
+importadas.
 
 % 4.3.2 Carregar Conjunto de Dados
 \subsection{Carregar Conjunto de Dados}
-Importação da base de dados original do COCO para o ambiente de desenvolvimento,
-englobando as imagens brutas e o arquivo unificado contendo as anotações.
+A base de dados original do COCO 2017, composta pelas imagens brutas e pelo arquivo unificado
+de anotações, foi importada para o ambiente de desenvolvimento.
 
 % 4.3.3 Selecionar Imagens
 \subsection{Selecionar Imagens}
-Aplicação de um filtro lógico para extrair exclusivamente cinco categorias de interesse
-para o cenário de mobilidade urbana (\textit{person}, \textit{bicycle}, \textit{car},
-\textit{motorcycle} e \textit{bus}).
-Estabeleceu-se um teto de 3.000 imagens por classe e a exclusão de anotações com o
-atributo \texttt{iscrowd}, resultando em um subconjunto balanceado de 10.332 imagens
-únicas.
+Um filtro lógico extraiu exclusivamente cinco categorias de interesse (\textit{person},
+\textit{bicycle}, \textit{car}, \textit{motorcycle} e \textit{bus}), escolhidas por compor
+o cenário de mobilidade urbana adotado neste trabalho. A quantidade de 3.000 imagens por
+classe foi definida com base na recomendação da Ultralytics, desenvolvedora do
+\textit{framework} utilizado no treinamento da família YOLO. Segundo ela, um desempenho
+confiável em cenários reais requer ao menos 1.500 imagens e 10.000 instâncias rotuladas por
+classe \cite{ultralytics2024datacollection}. O valor adotado equivale ao dobro do mínimo
+recomendado de imagens, o que ofereceu margem para a divisão posterior em treinamento,
+validação e teste. O mesmo subconjunto foi utilizado por todas as arquiteturas, a fim de
+manter a equidade da comparação. As anotações com o atributo \texttt{iscrowd} foram
+excluídas, pois representam grupos de objetos marcados em uma única região, e não instâncias
+individuais. Mantê-las geraria caixas delimitadoras ambíguas no treinamento e na avaliação.
+O processo resultou em um subconjunto de 10.332 imagens únicas, total inferior a
+$5 \times 3.000$ porque uma mesma imagem pode conter objetos de mais de uma classe.
 
 % 4.3.4 Processar e Converter Anotações
-\subsection{Processar e Converter Anotações}
-Transformação matemática das coordenadas das caixas delimitadoras (\textit{bounding
-boxes}) para atender aos requisitos de entrada de cada arquitetura.
-Os dados foram ramificados em arquivos \texttt{.txt} (com coordenadas relativas) para
-a família YOLO, arquivos XML (padrão PASCAL VOC, com coordenadas absolutas) para o
-SSD, e a preservação do formato \texttt{.json} para o Faster R-CNN.
+\subsection{Conversão das Anotações para os Formatos de Entrada}
+As coordenadas das caixas delimitadoras (\textit{bounding boxes}) foram convertidas do
+formato nativo do COCO, $[x, y, \text{largura}, \text{altura}]$ em pixels, para o formato
+exigido por cada arquitetura, já que cada \textit{framework} adota uma convenção distinta
+de anotação. Para a família YOLO, foram gerados arquivos \texttt{.txt} com coordenadas
+relativas (normalizadas pelas dimensões da imagem), formato exigido pelo \textit{framework}
+Ultralytics. Para o SSD, foram gerados arquivos XML no padrão PASCAL VOC, com coordenadas
+absolutas. Para o Faster R-CNN, o formato \texttt{.json} foi preservado, por já corresponder
+ao formato original do COCO e dispensar conversão adicional.
 
 % 4.3.5 Gerar Relatório
 \subsection{Gerar Relatório}
-Exibição de um sumário analítico diretamente na saída do terminal (\textit{console}).
-Esta etapa forneceu uma validação quantitativa instantânea contendo a distribuição
+Um sumário analítico foi exibido na saída do \textit{console}, contendo a distribuição
 estatística das classes, o total de imagens processadas, a contagem final de caixas
-delimitadoras (\textit{bounding boxes}) e a média de objetos por imagem, servindo como
-uma auditoria rápida para atestar a integridade do balanceamento antes do
-particionamento.
+delimitadoras (\textit{bounding boxes}) e a média de objetos por imagem. Esse relatório
+serviu como verificação quantitativa da integridade e da composição do subconjunto antes
+do particionamento, permitindo identificar eventuais desvios antes do início dos
+treinamentos, conforme ilustrado na \autoref{fig:instancias}.
+
+%%%%%%%%%%%%%%%%%%%% Figure/Image Instâncias starts here %%%%%%%%%%%%%%%%%%%%
+\begin{figure}[H]
+    \caption{Distribuição de instâncias por classes}
+    \centering
+    \includegraphics[width=1.0\textwidth]{media/instancias.png}
+    \label{fig:instancias}
+    \fonte{Elaborado pelo autor (2025)}
+\end{figure}
+%%%%%%%%%%%%%%%%%%%% Figure/Image Instâncias ends here %%%%%%%%%%%%%%%%%%%%
 
 % 4.3.6 Dividir Dataset
 \subsection{Dividir \textit{Dataset}}
-Fatiamento (\textit{split}) do subconjunto de imagens e anotações utilizando uma
-semente aleatória matemática estática (\textit{seed} = 42).
-O particionamento distribuiu os dados na proporção de 80\% para treinamento, 10\%
-para validação e 10\% para o conjunto de testes final.
+O subconjunto de imagens e anotações foi dividido (\textit{split}) com uma semente
+pseudoaleatória fixa (\textit{seed} = 42), na proporção de 80\% para treinamento, 10\%
+para validação e 10\% para o conjunto de testes final, o que correspondeu a cerca de
+8.266, 1.033 e 1.033 imagens, respectivamente. Essa proporção é usual em conjuntos de
+dados com milhares de imagens \cite{ultralytics2026validationdata} e considera a
+finalidade de cada partição. O treinamento recebe a maior parcela por ser responsável
+pela atualização dos pesos do modelo, cujo desempenho depende da quantidade de dados
+disponíveis \cite{goodfellow2016deep}. Já a validação e o teste destinam-se
+exclusivamente à avaliação do modelo. Como a avaliação requer apenas uma amostra
+representativa para estimar o desempenho do modelo, cerca de mil imagens em cada
+conjunto são suficientes para compor as avaliações, e aumentar suas proporções reduziria
+desnecessariamente os dados disponíveis para treinamento. A fixação da semente garantiu
+a reprodutibilidade do particionamento e assegurou que as cinco arquiteturas fossem
+treinadas e avaliadas utilizando as mesmas condições necessária para uma comparação
+equitativa.
 
 % 4.3.7 Gerar Arquivo de Configuração
 \subsection{Gerar Arquivo de Configuração}
-Criação dos arquivos estruturais indispensáveis para mapear as classes durante a
-execução dos \textit{frameworks}.
-Para o YOLO, gerou-se o arquivo \texttt{data.yaml}; para o SSD, o
-\texttt{label\_map.pbtxt}; e para o Faster R-CNN, os metadados foram estruturados em
-\texttt{train.json}, \texttt{val.json} e \texttt{test.json}.
+Foram criados os arquivos responsáveis por mapear as classes e os caminhos dos dados em
+cada \textit{framework}, já que cada um exige uma descrição própria do conjunto de dados.
+Para o YOLO, foi gerado o arquivo \texttt{data.yaml}. Para o SSD, o
+\texttt{label\_map.pbtxt}. Para o Faster R-CNN, os metadados foram estruturados em
+\texttt{train.json}, \texttt{val.json} e \texttt{test.json}, um arquivo por partição.
 
 % 4.3.8 Compactar o Dataset
 \subsection{Compactar o \textit{Dataset}}
-Agrupamento final dos diretórios de imagens, rótulos e arquivos de configuração em
-arquivos \texttt{.zip}.
-Esta etapa encerrou o \textit{pipeline}, consolidando o \textit{dataset} otimizado
-para o envio eficiente à nuvem (Google Colaboratory).
+Os diretórios de imagens, rótulos e arquivos de configuração foram agrupados em arquivos
+\texttt{.zip}, o que encerrou o \textit{pipeline}. A compactação consolidou o
+\textit{dataset} em um número reduzido de arquivos e tornou o envio ao Google
+Colaboratory mais eficiente.
 
 % ------------------------------------------------------------
 % 4.4 Definição do Hardware
@@ -184,6 +220,7 @@ convergência matemática ideal das redes. Para viabilizar rotinas de longa dura
 infrastrutura foi migrada para o plano Colab Pro+, empregando a GPU NVIDIA Blackwell G4
 (95,6 GB de VRAM e 176,9 GB de RAM), conforme ilustrado na Figura~\ref{fig:colab-plans}.
 
+%%%%%%%%%%%%%%%%%%%% Figure/Image Colab Plans starts here %%%%%%%%%%%%%%%%%%%%
 \begin{figure}[H]
     \caption{Planos do Google Colab}
     \label{fig:colab-plans}
@@ -191,6 +228,7 @@ infrastrutura foi migrada para o plano Colab Pro+, empregando a GPU NVIDIA Black
     \includegraphics[width=1\textwidth]{media/colab-plans.png}
     \source{\cite{google_colab_signup}.}
 \end{figure}
+%%%%%%%%%%%%%%%%%%%% Figure/Image Colab Plans ends here %%%%%%%%%%%%%%%%%%%%
 
 A transição fundamentou-se em uma análise empírica de \textit{trade-off} entre o consumo de
 Unidades de Computação (UCs) e o tempo de execução. Embora o custo horário da G4 (8,90 UC/h)
