@@ -87,14 +87,19 @@ decorrente da disparidade paramétrica.
 \section{Seleção e Pré-processamento dos Datasets}
 
 Para o treinamento e a avaliação dos modelos de detecção, selecionou-se o conjunto de dados
-COCO (\textit{Common Objects in Context}), versão 2017.
-A adoção deste \textit{dataset} justificou-se por ser amplamente reconhecido como um
-\textit{benchmark} de referência na literatura de visão computacional e pela alta
-complexidade e variabilidade contextual de suas cenas.
+COCO (\textit{Common Objects in Context}), versão 2017. A escolha desse conjunto
+justificou-se, principalmente, pela maior disponibilidade de imagens e instâncias por
+categoria em comparação ao PASCAL VOC, cuja quantidade de amostras por classe se mostrou um
+fator limitante para o escopo experimental desta pesquisa. Como se buscava obter pelo menos
+3.000 imagens para cada classe selecionada, o COCO apresentou maior disponibilidade de
+amostras, permitindo atingir esse quantitativo em todas as cinco categorias de interesse.
+Além disso, sua maior diversidade de cenas e a presença de múltiplos objetos em diferentes
+escalas e contextos favoreceram a construção de um conjunto de dados mais representativo para
+o cenário de mobilidade urbana.
+
 Visando adequar o volume da base original ao escopo da pesquisa, desenvolveu-se um
-\textit{pipeline} estruturado de pré-processamento.
-Esse processo metodológico foi dividido em etapas sequenciais, conforme o fluxograma
-ilustrado na \autoref{fig:dataset_fluxograma}:
+\textit{pipeline} estruturado de pré-processamento. Esse processo metodológico foi dividido
+em etapas sequenciais, conforme o fluxograma ilustrado na \autoref{fig:dataset_fluxograma}:
 
 \begin{figure}[H]
     \caption{\textit{Pipeline} de pré-processamento do \textit{dataset} COCO 2017}
