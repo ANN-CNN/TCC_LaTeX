@@ -208,17 +208,22 @@ Colaboratory mais eficiente.
 % 4.4 Definição do Hardware
 % ------------------------------------------------------------
 \section{Definição do Hardware}
-O treinamento dos modelos exigiu alta capacidade de processamento paralelo, sendo conduzido no
-ambiente em nuvem Google Colaboratory. A arquitetura experimental foi dividida em duas fases de
-alocação de recursos. Na fase inicial exploratória, utilizou-se o plano gratuito da plataforma,
-que disponibilizou a GPU NVIDIA Tesla T4 (15 GB de VRAM e 12,7 GB de RAM). Operando sob as
-restrições dessa modalidade, observou-se que o ambiente de execução do Colab interrompia 
-as sessões após aproximadamente uma hora e meia de processamento contínuo.
+O treinamento de redes neurais profundas é computacionalmente intensivo e exige alta capacidade
+de processamento paralelo (\autoref{sec:ambiente-desenvolvimento}). Por esse motivo, os treinamentos 
+foram conduzidos em GPUs disponibilizadas pelo ambiente em nuvem Google Colaboratory, organizado em
+duas fases de alocação de recursos.
 
-Essa limitação temporal restringiu os treinamentos a cerca de 25 épocas, o que impedia a
-convergência matemática ideal das redes. Para viabilizar rotinas de longa duração, a
-infrastrutura foi migrada para o plano Colab Pro+, empregando a GPU NVIDIA Blackwell G4
-(95,6 GB de VRAM e 176,9 GB de RAM), conforme ilustrado na Figura~\ref{fig:colab-plans}.
+Na fase inicial, de caráter exploratório, foi utilizado o plano gratuito da plataforma, que
+disponibilizou a GPU NVIDIA Tesla T4 (15 GB de VRAM e 12,7 GB de RAM). Nesse plano, o ambiente
+de execução interrompia as sessões após cerca de uma hora e meia de processamento contínuo, o
+que limitou a duração dos treinamentos e o número de épocas executadas.
+
+Para viabilizar treinamentos de longa duração e possibilitar uma convergência potencialmente
+superior das redes, a infraestrutura foi migrada para o plano Colab Pro+, que disponibilizou a
+GPU NVIDIA Blackwell G4 (95,6 GB de VRAM e 176,9 GB de RAM) e um saldo de 600 Unidades de
+Computação (UC), conforme ilustrado na \autoref{fig:colab-plans}. As UCs são a unidade pela qual
+a plataforma do Google Colaboratory contabiliza o consumo de recursos, cujos critérios de
+estimativa e uso nos treinamentos são detalhados na \autoref{sec:custo-computacional}.
 
 %%%%%%%%%%%%%%%%%%%% Figure/Image Colab Plans starts here %%%%%%%%%%%%%%%%%%%%
 \begin{figure}[H]
@@ -229,16 +234,6 @@ infrastrutura foi migrada para o plano Colab Pro+, empregando a GPU NVIDIA Black
     \source{\cite{google_colab_signup}.}
 \end{figure}
 %%%%%%%%%%%%%%%%%%%% Figure/Image Colab Plans ends here %%%%%%%%%%%%%%%%%%%%
-
-A transição fundamentou-se em uma análise empírica de \textit{trade-off} entre o consumo de
-Unidades de Computação (UCs) e o tempo de execução. Embora o custo horário da G4 (8,90 UC/h)
-fosse consideravelmente superior ao da T4 (1,07 UC/h), uma extrapolação matemática baseada na
-cronometragem de uma única época do YOLOv8 demonstrou que a massiva capacidade de
-paralelização da máquina G4 compensava essa assimetria de custo operacional. O \textit{hardware} 
-superior concluiu ciclos completos, como 100 a 200 épocas, em uma pequena fração do tempo que 
-seria exigido pela T4, consumindo um volume de créditos equivalente.
-Dessa forma, atestou-se a viabilidade técnica e econômica da migração para a arquitetura G4 
-visando a execução integral dos experimentos.
 
 % ------------------------------------------------------------
 % 4.5 Definição e Otimização dos Hiperparâmetros
