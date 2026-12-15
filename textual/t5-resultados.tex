@@ -18,73 +18,65 @@ diferenças entre as arquiteturas avaliadas.
 \section{Resultados Gerais dos Modelos}
 \label{sec:resultados-gerais}
 
-Os experimentos foram realizados utilizando diferentes configurações de \textit{hardware} e
-valores do hiperparâmetro \textit{batch size}. Nas tabelas desta seção, a coluna
-Configuração identifica a combinação entre o modelo avaliado e a GPU utilizada na
-execução, enquanto o \textit{batch size} indica a quantidade de amostras processadas
-simultaneamente em cada iteração de uma época de treinamento. Dessa forma, as diferentes
-combinações de configuração e \textit{batch size} representam as condições experimentais
-utilizadas para avaliar o desempenho das arquiteturas. Os resultados são apresentados por
-meio das métricas de Precisão, \textit{Recall}, \textit{F1-Score}, mAP@0.5 e
-mAP@0.5:0.95, obtidas sobre o conjunto de testes. Os resultados de cada arquitetura são
-apresentados nas Tabelas~\ref{tab:resultados-YOLO5} a~\ref{tab:resultados-faster-rcnn}.
+Os experimentos foram realizados com diferentes configurações de \textit{hardware} e valores
+do hiperparâmetro \textit{batch size}. Nas tabelas desta seção, a coluna Configuração
+identifica a combinação entre o modelo avaliado e a GPU utilizada, T4 ou G4. A coluna
+\textit{Batch} indica a quantidade de amostras processadas simultaneamente em cada iteração
+de uma época de treinamento. Os resultados são apresentados pelas métricas de Precisão,
+\textit{Recall}, \textit{F1-Score}, mAP@0.5 e mAP@0.5:0.95, obtidas sobre o conjunto de
+testes. As arquiteturas são apresentadas em sequência. A família YOLO é apresentada na
+Tabela~\ref{tab:resultados-YOLO}, seguida do SSD na Tabela~\ref{tab:resultados-ssd} e do
+Faster R-CNN na Tabela~\ref{tab:resultados-faster-rcnn}.
+As diferenças entre os resultados são expressas em pontos percentuais (p.p.) e calculados 
+pela subtração direta dos valores tabelados.
 
-% Tabela 1 - YOLO5
+A sequência experimental seguiu uma lógica progressiva. Primeiro, os modelos foram
+executados na GPU T4 com \textit{batch size} 32, o que estabeleceu uma configuração de
+referência. Em seguida, a execução foi transferida para a GPU G4 com o mesmo
+\textit{batch size}, para avaliar o efeito de um \textit{hardware} superior. Por fim, na
+G4, o \textit{batch size} foi aumentado para 256.
+
+% Tabela - Modelos YOLO
 \begin{table}[H]
-    \caption{Resultados do YOLO5 no conjunto de testes}
-    \label{tab:resultados-YOLO5}
+    \caption{Resultados dos modelos YOLO no conjunto de testes}
+    \label{tab:resultados-YOLO}
     \centering
     \small
     \begin{tabular}{lcccccc}
         \toprule
         \textbf{Configuração} & \textbf{Batch} & \textbf{Precisão} & \textbf{Recall} & \textbf{F1-Score} & \textbf{mAP@0.5} & \textbf{mAP@0.5:0.95} \\
         \midrule
-        YOLO5 - T4 & 32  & 87,30\%  & 58,00\%  & 69,70\% & 73,90\% & 53,60\% \\
-        YOLO5 - G4 & 32  & 84,30\%  & 59,90\%  & 70,04\% & 73,60\% & 53,20\% \\
-        YOLO5 - G4 & 256 & 87,30\%  & 52,90\%  & 65,88\% & 71,30\% & 48,90\% \\
+        YOLO5 - T4  & 32  & 87,30\% & 58,00\% & 69,70\% & 73,90\% & 53,60\% \\
+        YOLO5 - G4  & 32  & 84,30\% & 59,90\% & 70,04\% & 73,60\% & 53,20\% \\
+        YOLO5 - G4  & 256 & 87,30\% & 52,90\% & 65,88\% & 71,30\% & 48,90\% \\
+        \midrule
+        YOLO8 - T4  & 32  & 88,20\% & 55,50\% & 68,13\% & 53,90\% & 39,60\% \\
+        YOLO8 - G4  & 32  & 85,20\% & 60,10\% & 70,48\% & 57,40\% & 41,90\% \\
+        YOLO8 - G4  & 256 & 83,00\% & 58,50\% & 68,63\% & 55,40\% & 39,80\% \\
+        \midrule
+        YOLO11 - T4  & 32  & 89,00\% & 55,20\% & 68,14\% & 53,40\% & 39,60\% \\
+        YOLO11 - G4  & 32  & 87,00\% & 58,20\% & 69,74\% & 56,10\% & 41,30\% \\
+        YOLO11 - G4  & 256 & 86,70\% & 55,80\% & 67,90\% & 53,80\% & 38,60\% \\
         \bottomrule
     \end{tabular}
     \source{Autoria própria (2025).}
 \end{table}
 \vspace{-1em}
 
-% Tabela 2 - YOLO8
-\begin{table}[H]
-    \caption{Resultados do YOLO8 no conjunto de testes}
-    \label{tab:resultados-YOLO8}
-    \centering
-    \small
-    \begin{tabular}{lcccccc}
-        \toprule
-        \textbf{Configuração} & \textbf{Batch} & \textbf{Precisão} & \textbf{Recall} & \textbf{F1-Score} & \textbf{mAP@0.5} & \textbf{mAP@0.5:0.95} \\
-        \midrule
-        YOLO8 - T4 & 32  & 88,20\%  & 55,50\%  & 68,13\% & 53,90\% & 39,60\% \\
-        YOLO8 - G4 & 32  & 85,20\%  & 60,10\%  & 70,48\% & 57,40\% & 41,90\% \\
-        YOLO8 - G4 & 256 & 83,00\%  & 58,50\%  & 68,63\% & 55,40\% & 39,80\% \\
-        \bottomrule
-    \end{tabular}
-    \source{Autoria própria (2025).}
-\end{table}
-\vspace{-1em}
+Na G4, o \textit{batch size} 32 apresentou melhor desempenho que o lote 256 em todos os
+modelos YOLO. Com o lote maior, as reduções no mAP@0.5:0.95 foram de 4,30 p.p. no YOLO5,
+2,10 p.p. no YOLO8 e 2,70 p.p. no YOLO11. Esse comportamento é coerente com a literatura
+sobre treinamento com lotes grandes, pois um lote maior reduz o número de atualizações dos
+pesos por época e tende a limitar a generalização.
 
-% Tabela 3 - YOLO11
-\begin{table}[H]
-    \caption{Resultados do YOLO11 no conjunto de testes}
-    \label{tab:resultados-YOLO11}
-    \centering
-    \small
-    \begin{tabular}{lcccccc}
-        \toprule
-        \textbf{Configuração} & \textbf{Batch} & \textbf{Precisão} & \textbf{Recall} & \textbf{F1-Score} & \textbf{mAP@0.5} & \textbf{mAP@0.5:0.95} \\
-        \midrule
-        YOLO11 - T4 & 32  & 89,00\%  & 55,20\%  & 68,14\% & 53,40\% & 39,60\% \\
-        YOLO11 - G4 & 32  & 87,00\%  & 58,20\%  & 69,74\% & 56,10\% & 41,30\% \\
-        YOLO11 - G4 & 256 & 86,70\%  & 55,80\%  & 67,90\% & 53,80\% & 38,60\% \\
-        \bottomrule
-    \end{tabular}
-    \source{Autoria própria (2025).}
-\end{table}
-\vspace{-1em}
+Considerando a configuração G4 com \textit{batch size} 32 para cada modelo, o YOLO5 obteve
+os melhores resultados de mAP da família. No mAP@0.5, as diferenças a favor do YOLO5 foram
+16,20 p.p. em relação ao YOLO8 e 17,50 p.p. em relação ao YOLO11. No mAP@0.5:0.95, foram
+11,30 p.p. em relação ao YOLO8 e 11,90 p.p. em relação ao YOLO11. Em Precisão,
+\textit{Recall} e \textit{F1-Score}, os modelos ficaram próximos, sem liderança única. O
+YOLO11 teve a maior Precisão, com 87,00\%, enquanto o YOLO5 teve a menor, com 84,30\%,
+uma diferença de 2,70 p.p. O YOLO8 teve o maior \textit{Recall}, com 60,10\%, e o maior
+\textit{F1-Score}, com 70,48\%, ficando 0,44 p.p. acima do YOLO5.
 
 % Tabela 4 - SSD
 \begin{table}[H]
@@ -105,6 +97,21 @@ apresentados nas Tabelas~\ref{tab:resultados-YOLO5} a~\ref{tab:resultados-faster
 \end{table}
 \vspace{-1em}
 
+O SSD também apresentou redução de desempenho com o aumento do \textit{batch size}, em
+tendência semelhante à observada nos modelos YOLO. Na G4, ao aumentar o lote de 32 para
+256, o mAP@0.5 caiu 1,60 p.p. e o mAP@0.5:0.95 caiu 0,72 p.p. A mudança da T4 para a G4,
+mantendo o \textit{batch size} 32, reduziu o mAP@0.5 em 0,34 p.p. O traço marcante do
+modelo é o baixo \textit{Recall}, entre 24,27\% e 25,60\%, diante de uma Precisão acima de 85\%.
+Esse perfil indica que o SSD deixa de detectar uma parcela dos objetos, mas apresenta alta
+proporção de acertos entre as detecções realizadas. Esse comportamento pode estar
+relacionado à dificuldade do SSD em detectar objetos pequenos, uma vez que seus mapas de
+características de maior resolução apresentam menor capacidade semântica.
+
+Em relação ao SSD na configuração T4 com \textit{batch size} 32, a diferença a favor do
+YOLO5 foi de 23,06 p.p. no mAP@0.5 e de 24,26 p.p. no mAP@0.5:0.95. A diferença é mais
+acentuada nessa última métrica, que considera a precisão da localização das caixas em
+diferentes limiares de IoU.
+
 % Tabela 5 - Faster R-CNN
 \begin{table}[H]
     \caption{Resultados do Faster R-CNN no conjunto de testes}
@@ -123,22 +130,21 @@ apresentados nas Tabelas~\ref{tab:resultados-YOLO5} a~\ref{tab:resultados-faster
 \end{table}
 \vspace{-1em}
 
-As configurações experimentais apresentadas nas tabelas seguiram, em sua maior parte, uma sequência
-progressiva de avaliação. Inicialmente, os modelos foram executados na GPU T4 com \textit{batch size} 32,
-estabelecendo uma configuração de referência. Em seguida, a execução foi transferida para a GPU G4,
-mantendo-se o mesmo \textit{batch size}, permitindo avaliar o comportamento dos modelos sob uma
-configuração de \textit{hardware} superior. A partir dessa configuração, o aumento do \textit{batch size}
-para 256 na G4 resultou em uma redução nas principais métricas de desempenho, caracterizando um
-comportamento menos favorável em relação à configuração anterior.
+O Faster R-CNN obteve o maior mAP@0.5 da seção, com 81,30\%, uma diferença de 7,40 p.p.
+em relação ao melhor resultado da família YOLO. Seu \textit{Recall}, de 82,39\%, foi
+22,49 p.p. maior que o do YOLO5 na G4. Esse resultado pode estar relacionado à arquitetura
+de dois estágios, na qual a rede de proposta de regiões gera candidatos e favorece a
+cobertura dos objetos. A mesma característica pode contribuir para a Precisão de 60,71\%,
+que ficou 26,59 p.p. abaixo da obtida pelo YOLO5 na T4, uma vez que o maior número de
+candidatos também pode elevar a quantidade de falsos positivos.
 
-A trajetória experimental dos modelos da família YOLO e do SSD apresentou comportamento semelhante
-ao longo das configurações avaliadas, com resultados mais favoráveis nas configurações com
-\textit{batch size} 32 em relação à extrapolação para 256. Apesar da semelhança na trajetória, os
-modelos da família YOLO apresentaram desempenho de detecção superior ao SSD nas principais métricas
-avaliadas, evidenciando diferenças entre as arquiteturas. O Faster R-CNN, por sua vez, apresentou uma
-trajetória distinta, associada à sua arquitetura de dois estágios, convergindo para seu melhor
-desempenho em poucas épocas, ao mesmo tempo em que apresentou maior demanda computacional durante
-o treinamento.
+YOLO e SSD apresentaram trajetórias semelhantes: ambos tiveram resultados melhores com
+\textit{batch size} 32. Com \textit{batch size} 256, o mAP@0.5:0.95 caiu entre 0,72 p.p. e
+4,30 p.p. O Faster R-CNN seguiu uma trajetória distinta, com maior \textit{Recall} e
+mAP@0.5, mas menor Precisão e maior custo computacional. Já o YOLO5 ofereceu o melhor
+equilíbrio entre as métricas, com Precisão de 87,30\% e mAP@0.5:0.95 de 53,60\%, valor
+próximo ao do Faster R-CNN, que obteve 53,70\%. A escolha entre as arquiteturas depende,
+portanto, de a aplicação priorizar a cobertura das detecções ou a confiabilidade delas.
 
 % ------------------------------------------------------------
 % 5.2 Análise dos Treinamentos
@@ -154,7 +160,7 @@ Os modelos da família YOLO disponibilizaram, ao final do treinamento, registros
 a evolução das principais funções de perda e métricas de desempenho ao longo das épocas. Para
 representar esse comportamento, foi selecionado o experimento correspondente à configuração
 YOLO8 - G4, com \textit{batch size} 32, apresentado na linha intermediária da Tabela
-\ref{tab:resultados-YOLO8}, cuja curva é apresentada na Figura \ref{fig:yolo8-results}.
+\ref{tab:resultados-YOLO}, cuja curva é apresentada na Figura \ref{fig:yolo8-results}.
 
 \begin{figure}[H]
     \caption{Evolução das funções de perda e métricas de desempenho YOLO8}
