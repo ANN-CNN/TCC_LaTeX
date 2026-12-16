@@ -8,7 +8,7 @@ O objetivo desta seção é apresentar e discutir os resultados obtidos nos expe
 realizados com as arquiteturas YOLO5, YOLO8, YOLO11, SSD e Faster R-CNN. A análise
 considera as métricas de desempenho obtidas no conjunto de testes, os tempos de treinamento
 e inferência e as diferentes configurações de \textit{hardware} e hiperparâmetros empregadas.
-Além dos resultados quantitativos, são analisados os comportamentos observados durante o
+Além dos resultados quantitativos, foram analisados os comportamentos observados durante o
 treinamento e nas detecções realizadas pelos modelos, buscando identificar as principais
 diferenças entre as arquiteturas avaliadas.
 
@@ -18,23 +18,20 @@ diferenças entre as arquiteturas avaliadas.
 \section{Resultados Gerais dos Modelos}
 \label{sec:resultados-gerais}
 
-Os experimentos foram realizados com diferentes configurações de \textit{hardware} e valores
-do hiperparâmetro \textit{batch size}. Nas tabelas desta seção, a coluna Configuração
-identifica a combinação entre o modelo avaliado e a GPU utilizada, T4 ou G4. A coluna
-\textit{Batch} indica a quantidade de amostras processadas simultaneamente em cada iteração
-de uma época de treinamento. Os resultados são apresentados pelas métricas de Precisão,
-\textit{Recall}, \textit{F1-Score}, mAP@0.5 e mAP@0.5:0.95, obtidas sobre o conjunto de
-testes. As arquiteturas são apresentadas em sequência. A família YOLO é apresentada na
-Tabela~\ref{tab:resultados-YOLO}, seguida do SSD na Tabela~\ref{tab:resultados-ssd} e do
-Faster R-CNN na Tabela~\ref{tab:resultados-faster-rcnn}.
-As diferenças entre os resultados são expressas em pontos percentuais (p.p.) e calculados 
-pela subtração direta dos valores tabelados.
+Os experimentos foram realizados com diferentes configurações de \textit{hardware} e valores 
+do hiperparâmetro \textit{batch size}. Nas tabelas desta seção, a coluna Configuração identifica 
+a combinação entre o modelo avaliado e a GPU utilizada, T4 ou G4, enquanto a coluna \textit{Batch} 
+indica a quantidade de amostras processadas simultaneamente em cada iteração de uma época de treinamento. 
+Os resultados foram apresentados pelas métricas de Precisão, \textit{Recall}, \textit{F1-Score}, mAP@0.5 
+e mAP@0.5:0.95, obtidas sobre o conjunto de testes. As diferenças entre os resultados foram expressos em 
+pontos percentuais (p.p.), calculadas pela subtração direta dos valores tabelados.
 
-A sequência experimental seguiu uma lógica progressiva. Primeiro, os modelos foram
-executados na GPU T4 com \textit{batch size} 32, o que estabeleceu uma configuração de
-referência. Em seguida, a execução foi transferida para a GPU G4 com o mesmo
-\textit{batch size}, para avaliar o efeito de um \textit{hardware} superior. Por fim, na
-G4, o \textit{batch size} foi aumentado para 256.
+A sequência experimental seguiu uma lógica progressiva. Inicialmente, os modelos foram executados 
+na GPU T4 com \textit{batch size} 32, estabelecendo uma configuração de referência. Em seguida, as 
+execuções foram realizadas na GPU G4, mantendo-se o mesmo tamanho de lote. Por fim, nessa GPU, o 
+\textit{batch size} foi aumentado para 256. Os resultados da família YOLO foram apresentados na 
+Tabela~\ref{tab:resultados-YOLO}, seguidos pelos resultados do SSD, na Tabela~\ref{tab:resultados-ssd}, 
+e do Faster R-CNN, na Tabela~\ref{tab:resultados-faster-rcnn}.
 
 % Tabela - Modelos YOLO
 \begin{table}[H]
@@ -143,8 +140,9 @@ YOLO e SSD apresentaram trajetórias semelhantes: ambos tiveram resultados melho
 4,30 p.p. O Faster R-CNN seguiu uma trajetória distinta, com maior \textit{Recall} e
 mAP@0.5, mas menor Precisão e maior custo computacional. Já o YOLO5 ofereceu o melhor
 equilíbrio entre as métricas, com Precisão de 87,30\% e mAP@0.5:0.95 de 53,60\%, valor
-próximo ao do Faster R-CNN, que obteve 53,70\%. A escolha entre as arquiteturas depende,
-portanto, de a aplicação priorizar a cobertura das detecções ou a confiabilidade delas.
+próximo ao do Faster R-CNN, que obteve 53,70\%. A escolha entre as arquiteturas depende, 
+portanto, das características da aplicação e da importância atribuída a cada uma das métricas 
+de avaliação.
 
 % ------------------------------------------------------------
 % 5.2 Análise dos Treinamentos
