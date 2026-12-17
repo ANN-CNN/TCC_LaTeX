@@ -33,7 +33,7 @@ execuções foram realizadas na GPU G4, mantendo-se o mesmo tamanho de lote. Por
 Tabela~\ref{tab:resultados-YOLO}, seguidos pelos resultados do SSD, na Tabela~\ref{tab:resultados-ssd}, 
 e do Faster R-CNN, na Tabela~\ref{tab:resultados-faster-rcnn}.
 
-% Tabela - Modelos YOLO
+% Tabela 1 - Resultados YOLO
 \begin{table}[H]
     \caption{Resultados dos modelos YOLO no conjunto de testes}
     \label{tab:resultados-YOLO}
@@ -75,7 +75,7 @@ YOLO11 teve a maior Precisão, com 87,00\%, enquanto o YOLO5 teve a menor, com 8
 uma diferença de 2,70 p.p. O YOLO8 teve o maior \textit{Recall}, com 60,10\%, e o maior
 \textit{F1-Score}, com 70,48\%, ficando 0,44 p.p. acima do YOLO5.
 
-% Tabela 4 - SSD
+% Tabela 2 - Resultados SSD
 \begin{table}[H]
     \caption{Resultados do SSD no conjunto de testes}
     \label{tab:resultados-ssd}
@@ -109,7 +109,7 @@ YOLO5 foi de 23,06 p.p. no mAP@0.5 e de 24,26 p.p. no mAP@0.5:0.95. A diferença
 acentuada nessa última métrica, que considera a precisão da localização das caixas em
 diferentes limiares de IoU.
 
-% Tabela 5 - Faster R-CNN
+% Tabela 3 - Resultados Faster R-CNN
 \begin{table}[H]
     \caption{Resultados do Faster R-CNN no conjunto de testes}
     \label{tab:resultados-faster-rcnn}
@@ -220,7 +220,7 @@ aspecto que será aprofundado nos próximos subcapítulos.
 
 Nesta seção, é analisado o efeito do \textit{batch size} sobre o desempenho dos modelos,
 comparando-se as configurações executadas na GPU G4 com lotes de 32 e 256 imagens. A análise
-consider a as métricas obtidas no conjunto de testes, buscando identificar como o aumento do
+considera as métricas obtidas no conjunto de testes, buscando identificar como o aumento do
 tamanho do lote influenciou o desempenho de detecção das arquiteturas avaliadas.
 
 No presente estudo, essa característica torna-se particularmente relevante devido ao volume
@@ -262,110 +262,80 @@ por meio do acompanhamento do desempenho de validação e do registro da época 
 melhor estado obtido. Nos treinamentos submetidos ao \textit{early stopping}, considerou-se que
 não houve melhoria relevante quando a métrica utilizada para acompanhamento permaneceu sem
 evolução durante o número de épocas definido pelo parâmetro \textit{patience}. Os resultados
-obtidos para cada arquitetura são apresentados nas Tabelas~\ref{tab:convergencia-yolo5}
-a~\ref{tab:convergencia-faster-rcnn}.
+obtidos para cada arquitetura são apresentados nas Tabelas~\ref{tab:convergencia-t4}
+a~\ref{tab:convergencia-g4-256}, agrupados por GPU e \textit{batch size}, juntamente com o
+tempo total de treinamento de cada execução.
 
-% Tabela 6 - YOLO5
+% Tabela 4 - Convergência T4
 \begin{table}[H]
-    \caption{Convergência do YOLO5}
-    \label{tab:convergencia-yolo5}
+    \caption{Convergência na GPU T4}
+    \label{tab:convergencia-t4}
     \centering
     \small
-    \begin{tabular}{lcccc}
+    \begin{tabular}{lccccc}
         \toprule
-        \textbf{Configuração} & \textbf{Batch} & \textbf{Épocas} & \textbf{Patience} & \textbf{Melhor Época} \\
+        \textbf{Modelo} & \textbf{Batch} & \textbf{Épocas} & \textbf{Patience} & \textbf{Melhor Época} & \textbf{Tempo de Treinamento} \\
         \midrule
-        YOLO5 - T4 & 32  & 25  & -  & -   \\
-        YOLO5 - G4 & 32  & 200 & 30 & 125 \\
-        YOLO5 - G4 & 256 & 200 & 30 & 9   \\
+        YOLO5 & 32 & 25 & - & - & 1h 47m 20s \\
+        YOLO8 & 32 & 25 & - & - & 1h 11m 06s \\
+        YOLO11 & 32 & 25 & - & - & 1h 10m 51s \\
+        SSD & 32 & 20 & - & - & 1h 33m 28s \\
+        Faster R-CNN & 8 & 2 & - & - & 1h 27m 16s \\
         \bottomrule
     \end{tabular}
     \source{Autoria própria (2025).}
 \end{table}
 \vspace{-1em}
 
-% Tabela 7 - YOLO8
+% Tabela 5 - Convergência G4 (batch size 32)
 \begin{table}[H]
-    \caption{Convergência do YOLO8}
-    \label{tab:convergencia-yolo8}
+    \caption{Convergência na GPU G4 com \textit{batch size} 32}
+    \label{tab:convergencia-g4-32}
     \centering
     \small
-    \begin{tabular}{lcccc}
+    \begin{tabular}{lccccc}
         \toprule
-        \textbf{Configuração} & \textbf{Batch} & \textbf{Épocas} & \textbf{Patience} & \textbf{Melhor Época} \\
+        \textbf{Modelo} & \textbf{Batch} & \textbf{Épocas} & \textbf{Patience} & \textbf{Melhor Época} & \textbf{Tempo de Treinamento} \\
         \midrule
-        YOLO8 - T4 & 32  & 25  & -  & -  \\
-        YOLO8 - G4 & 32  & 200 & 30 & 89 \\
-        YOLO8 - G4 & 256 & 200 & 30 & 53 \\
+        YOLO5 & 32 & 200 & 30 & 125 & 1h 04m 19s \\
+        YOLO8 & 32 & 200 & 30 & 89 & 0h 43m 18s \\
+        YOLO11 & 32 & 200 & 30 & 88 & 0h 46m 44s \\
+        SSD & 32 & 200 & 30 & 15 & 0h 23m 03s \\
+        Faster R-CNN & 32 & 30 & 5 & 2 & 0h 24m 00s \\
         \bottomrule
     \end{tabular}
     \source{Autoria própria (2025).}
 \end{table}
 \vspace{-1em}
 
-% Tabela 8 - YOLO11
+% Tabela 6 - Convergência G4 (batch size 256)
 \begin{table}[H]
-    \caption{Convergência do YOLO11}
-    \label{tab:convergencia-yolo11}
+    \caption{Convergência na GPU G4 com \textit{batch size} 256}
+    \label{tab:convergencia-g4-256}
     \centering
     \small
-    \begin{tabular}{lcccc}
+    \begin{tabular}{lccccc}
         \toprule
-        \textbf{Configuração} & \textbf{Batch} & \textbf{Épocas} & \textbf{Patience} & \textbf{Melhor Época} \\
+        \textbf{Modelo} & \textbf{Batch} & \textbf{Épocas} & \textbf{Patience} & \textbf{Melhor Época} & \textbf{Tempo de Treinamento} \\
         \midrule
-        YOLO11 - T4 & 32  & 25  & -  & -  \\
-        YOLO11 - G4 & 32  & 200 & 30 & 88 \\
-        YOLO11 - G4 & 256 & 200 & 30 & 49 \\
+        YOLO5 & 256 & 200 & 30 & 9 & 0h 12m 47s \\
+        YOLO8 & 256 & 200 & 30 & 53 & 0h 29m 49s \\
+        YOLO11 & 256 & 200 & 30 & 49 & 0h 30m 03s \\
+        SSD & 256 & 200 & 30 & 199 & 1h 44m 01s \\
         \bottomrule
     \end{tabular}
     \source{Autoria própria (2025).}
 \end{table}
 \vspace{-1em}
 
-% Tabela 9 - SSD
-\begin{table}[H]
-    \caption{Convergência do SSD}
-    \label{tab:convergencia-ssd}
-    \centering
-    \small
-    \begin{tabular}{lcccc}
-        \toprule
-        \textbf{Configuração} & \textbf{Batch} & \textbf{Épocas} & \textbf{Patience} & \textbf{Melhor Época} \\
-        \midrule
-        SSD - T4 & 32  & 20  & -  & -   \\
-        SSD - G4 & 32  & 200 & 30 & 15  \\
-        SSD - G4 & 256 & 200 & 30 & 199 \\
-        \bottomrule
-    \end{tabular}
-    \source{Autoria própria (2025).}
-\end{table}
-\vspace{-1em}
-
-% Tabela 10 - Faster R-CNN
-\begin{table}[H]
-    \caption{Convergência do Faster R-CNN}
-    \label{tab:convergencia-faster-rcnn}
-    \centering
-    \small
-    \begin{tabular}{lcccc}
-        \toprule
-        \textbf{Configuração} & \textbf{Batch} & \textbf{Épocas} & \textbf{Patience} & \textbf{Melhor Época} \\
-        \midrule
-        Faster R-CNN - T4 & 8  & 2  & - & - \\
-        Faster R-CNN - G4 & 32 & 30 & 5 & 2 \\
-        \bottomrule
-    \end{tabular}
-    \source{Autoria própria (2025).}
-\end{table}
-\vspace{-1em}
-
-As primeiras linhas das Tabelas~\ref{tab:convergencia-yolo5} a
-\ref{tab:convergencia-faster-rcnn} correspondem à etapa experimental inicial, realizada na GPU T4
+A Tabela~\ref{tab:convergencia-t4} corresponde à etapa experimental inicial, realizada na GPU T4
 por meio da versão gratuita do Google Colab, que apresenta limitações de tempo de execução e
 recursos computacionais. Por esse motivo, os treinamentos tiveram duração reduzida e não seguiram o
 mesmo protocolo de \textit{early stopping} e da melhor época aplicado posteriormente na GPU
 G4. Assim, os campos \textit{patience} e melhor época foram representados por traços, indicando a
-ausência desses registros nas execuções iniciais.
+ausência desses registros nas execuções iniciais. Além disso, o Faster R-CNN não consta na
+Tabela~\ref{tab:convergencia-g4-256}, pois não foi executado com \textit{batch size} 256 devido
+à limitação de \textit{hardware} associada à maior demanda computacional de sua arquitetura.
 
 Os resultados evidenciam comportamentos distintos entre as arquiteturas. Nos modelos da família
 YOLO executados na G4 com \textit{batch size} 32, os melhores estados foram obtidos nas épocas
@@ -409,7 +379,7 @@ estabelecer uma comparação entre os modelos, as GPUs e os tamanhos de lote uti
 treinamento. Os resultados são apresentados nas Tabelas~\ref{tab:inferencia-yolo5}
 a~\ref{tab:inferencia-faster-rcnn}.
 
-% Tabela 11 - YOLO5
+% Tabela 7 - Inferência YOLO5
 \begin{table}[H]
     \caption{Velocidade de inferência do YOLO5}
     \label{tab:inferencia-yolo5}
@@ -428,7 +398,7 @@ a~\ref{tab:inferencia-faster-rcnn}.
 \end{table}
 \vspace{-1em}
 
-% Tabela 12 - YOLO8
+% Tabela 8 - Inferência YOLO8
 \begin{table}[H]
     \caption{Velocidade de inferência do YOLO8}
     \label{tab:inferencia-yolo8}
@@ -447,7 +417,7 @@ a~\ref{tab:inferencia-faster-rcnn}.
 \end{table}
 \vspace{-1em}
 
-% Tabela 13 - YOLO11
+% Tabela 9 - Inferência YOLO11
 \begin{table}[H]
     \caption{Velocidade de inferência do YOLO11}
     \label{tab:inferencia-yolo11}
@@ -466,7 +436,7 @@ a~\ref{tab:inferencia-faster-rcnn}.
 \end{table}
 \vspace{-1em}
 
-% Tabela 14 - SSD
+% Tabela 10 - Inferência SSD
 \begin{table}[H]
     \caption{Velocidade de inferência do SSD}
     \label{tab:inferencia-ssd}
@@ -485,7 +455,7 @@ a~\ref{tab:inferencia-faster-rcnn}.
 \end{table}
 \vspace{-1em}
 
-% Tabela 15 - Faster R-CNN
+% Tabela 11 - Inferência Faster R-CNN
 \begin{table}[H]
     \caption{Velocidade de inferência do Faster R-CNN}
     \label{tab:inferencia-faster-rcnn}
@@ -535,7 +505,7 @@ Para essa comparação, foram considerados os valores informados pelo ambiente p
 Tesla T4 e para a Blackwell G4, permitindo estimar o custo de execuções com diferentes
 quantidades de épocas, conforme apresentado na Tabela~\ref{tab:custo-computacional}.
 
-% Tabela 16 - Custo Computacional
+% Tabela 12 - Custo Computacional
 \begin{table}[H]
     \caption{Estimativa de tempo e custo computacional por quantidade de épocas}
     \label{tab:custo-computacional}
