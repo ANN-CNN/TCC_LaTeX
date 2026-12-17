@@ -261,10 +261,15 @@ uma região de estabilização. Neste trabalho, a identificação desse comporta
 por meio do acompanhamento do desempenho de validação e do registro da época correspondente ao
 melhor estado obtido. Nos treinamentos submetidos ao \textit{early stopping}, considerou-se que
 não houve melhoria relevante quando a métrica utilizada para acompanhamento permaneceu sem
-evolução durante o número de épocas definido pelo parâmetro \textit{patience}. Os resultados
-obtidos para cada arquitetura são apresentados nas Tabelas~\ref{tab:convergencia-t4}
-a~\ref{tab:convergencia-g4-256}, agrupados por GPU e \textit{batch size}, juntamente com o
-tempo total de treinamento de cada execução.
+evolução durante o número de épocas definido pelo parâmetro \textit{patience}. Dessa forma, o
+número de épocas efetivamente executadas corresponde à melhor época somada ao \textit{patience},
+limitado ao número máximo de épocas configurado.
+
+Os resultados foram organizados em três tabelas, agrupadas por GPU e diferenciadas por
+\textit{batch size}, que reúnem o número máximo de épocas configurado, o \textit{patience}, a
+melhor época e o tempo total de treinamento de cada execução. A
+Tabela~\ref{tab:convergencia-t4} apresenta as execuções realizadas na GPU T4, correspondentes à
+etapa experimental inicial do trabalho.
 
 % Tabela 4 - Convergência T4
 \begin{table}[H]
@@ -287,6 +292,24 @@ tempo total de treinamento de cada execução.
 \end{table}
 \vspace{-1em}
 
+Na Tabela~\ref{tab:convergencia-t4}, os treinamentos foram executados por meio da versão
+gratuita do Google Colab, que apresenta limitações de tempo de execução e de recursos
+computacionais. Por esse motivo, as execuções tiveram número reduzido de épocas e não seguiram
+o protocolo de \textit{early stopping} aplicado posteriormente na GPU G4, de modo que os campos
+\textit{patience} e melhor época foram representados por traços. Mesmo com poucas épocas, todos
+os treinamentos ultrapassaram 1 hora de duração. Dividindo-se o tempo total pelo número de
+épocas, o YOLO8 e o YOLO11 demandaram aproximadamente 2,8 minutos por época, enquanto o YOLO5
+e o SSD demandaram cerca de 4,3 e 4,7 minutos, respectivamente. O Faster R-CNN destacou-se
+negativamente, com aproximadamente 43,6 minutos por época, mesmo utilizando \textit{batch size}
+8, o que restringiu seu treinamento a apenas 2 épocas. Esse custo é coerente com a arquitetura
+de dois estágios, que processa as regiões propostas separadamente antes da classificação final.
+
+Esses tempos evidenciam que a execução do protocolo completo, com até 200 épocas, seria
+inviável na T4 dentro das limitações do ambiente, o que motivou a migração para a GPU G4,
+discutida na Seção~\ref{sec:custo-computacional}. A Tabela~\ref{tab:convergencia-g4-32}
+apresenta as execuções realizadas na G4 com \textit{batch size} 32, já submetidas ao
+\textit{early stopping}.
+
 % Tabela 5 - Convergência G4 (batch size 32)
 \begin{table}[H]
     \caption{Convergência na GPU G4 com \textit{batch size} 32}
@@ -308,6 +331,33 @@ tempo total de treinamento de cada execução.
 \end{table}
 \vspace{-1em}
 
+Na Tabela~\ref{tab:convergencia-g4-32}, os modelos da família YOLO obtiveram seus melhores
+estados nas épocas 125, 89 e 88 para YOLO5, YOLO8 e YOLO11, respectivamente, o que corresponde
+a 155, 119 e 118 épocas executadas. Nenhum desses treinamentos alcançou o limite de 200 épocas,
+indicando que a estagnação do desempenho de validação ocorreu antes do limite configurado. O
+YOLO5 teve o treinamento mais longo, com 1h 04m 19s, consequência do maior número de épocas
+executadas, e foi também o modelo com os melhores valores de mAP da família na
+Seção~\ref{sec:resultados-gerais}. O SSD atingiu seu melhor estado na 15ª época e foi
+interrompido após 45 épocas, em 23m 03s, enquanto o Faster R-CNN atingiu o melhor estado na 2ª
+época e foi interrompido na 7ª, de um máximo de 30, em 24m 00s. Em relação à T4, o tempo por
+época do YOLO8 foi reduzido de aproximadamente 2,8 para 0,36 minuto, e o do Faster R-CNN, de
+43,6 para cerca de 3,4 minutos, ainda o maior entre as arquiteturas avaliadas.
+
+A definição do \textit{patience} foi estabelecida de forma empírica, adotando-se aproximadamente
+15\% do número máximo de épocas definido para cada arquitetura: 30 épocas para o limite de 200
+e 5 épocas para o limite de 30 do Faster R-CNN. Esse critério buscou estabelecer uma margem de
+tolerância suficiente para que o modelo pudesse apresentar novas melhorias, sem permitir a
+continuidade excessiva de uma execução que permanecesse sem evolução. Dessa forma, o
+\textit{early stopping} foi utilizado como um mecanismo prático de controle da duração do
+treinamento, e não como uma garantia matemática de convergência.
+
+Para avaliar o efeito do aumento do lote sobre a convergência e o tempo de treinamento, a
+Tabela~\ref{tab:convergencia-g4-256} apresenta as execuções realizadas na G4 com
+\textit{batch size} 256, mantidos o número máximo de épocas configurado e o
+\textit{patience}. O Faster R-CNN não consta nessa tabela, pois não foi executado com
+\textit{batch size} 256 devido à limitação de \textit{hardware} associada à maior demanda
+computacional de sua arquitetura.
+
 % Tabela 6 - Convergência G4 (batch size 256)
 \begin{table}[H]
     \caption{Convergência na GPU G4 com \textit{batch size} 256}
@@ -328,41 +378,34 @@ tempo total de treinamento de cada execução.
 \end{table}
 \vspace{-1em}
 
-A Tabela~\ref{tab:convergencia-t4} corresponde à etapa experimental inicial, realizada na GPU T4
-por meio da versão gratuita do Google Colab, que apresenta limitações de tempo de execução e
-recursos computacionais. Por esse motivo, os treinamentos tiveram duração reduzida e não seguiram o
-mesmo protocolo de \textit{early stopping} e da melhor época aplicado posteriormente na GPU
-G4. Assim, os campos \textit{patience} e melhor época foram representados por traços, indicando a
-ausência desses registros nas execuções iniciais. Além disso, o Faster R-CNN não consta na
-Tabela~\ref{tab:convergencia-g4-256}, pois não foi executado com \textit{batch size} 256 devido
-à limitação de \textit{hardware} associada à maior demanda computacional de sua arquitetura.
+Na Tabela~\ref{tab:convergencia-g4-256}, os modelos YOLO atingiram seus melhores estados mais
+cedo do que com \textit{batch size} 32, nas épocas 9, 53 e 49, sendo interrompidos após 39, 83 e
+79 épocas. Como consequência, o tempo de treinamento foi reduzido em aproximadamente 80\% no
+YOLO5, 31\% no YOLO8 e 36\% no YOLO11. Essa redução decorreu principalmente do menor número de
+épocas executadas, uma vez que o tempo por época permaneceu próximo ao observado com lote 32,
+entre 0,33 e 0,38 minuto. A convergência antecipada, porém, não representou um ganho, pois foi
+acompanhada de valores inferiores de mAP, conforme apresentado na
+Seção~\ref{sec:resultados-gerais}. O caso do YOLO5, com melhor época na 9ª, sugere uma
+estagnação prematura, coerente com o menor número de atualizações dos pesos por época discutido
+na Seção~\ref{sec:batch-size}.
 
-Os resultados evidenciam comportamentos distintos entre as arquiteturas. Nos modelos da família
-YOLO executados na G4 com \textit{batch size} 32, os melhores estados foram obtidos nas épocas
-125, 89 e 88 para YOLO5, YOLO8 e YOLO11, respectivamente. Nas configurações com
-\textit{batch size} 256, esses estados foram identificados mais cedo, nas épocas 9, 53 e 49.
-O SSD apresentou maior diferença entre suas configurações, com o melhor estado sendo alcançado
-na 15ª época com \textit{batch size} 32 e na 199ª com \textit{batch size} 256. Já o Faster
-R-CNN apresentou seu melhor estado na 2ª época na configuração G4, com \textit{patience} de
-5 épocas.
+O SSD apresentou o comportamento oposto. Seu melhor estado foi registrado na 199ª época, de modo
+que o treinamento percorreu as 200 épocas sem que o \textit{early stopping} fosse acionado. O
+tempo de treinamento passou de 23m 03s para 1h 44m 01s, cerca de 4,5 vezes maior, ainda assim
+com desempenho inferior ao obtido com lote 32. Esse resultado indica que o modelo continuava
+apresentando melhorias no limite configurado e possivelmente não alcançou a convergência, uma
+vez que a menor quantidade de atualizações dos pesos da rede por época tornou sua aprendizagem
+mais lenta.
 
-A definição do \textit{patience} foi estabelecida de forma empírica, adotando-se aproximadamente
-15\% do número máximo de épocas definido para cada arquitetura. Esse critério buscou estabelecer
-uma margem de tolerância suficiente para que o modelo pudesse apresentar novas melhorias durante
-o treinamento, sem permitir a continuidade excessiva de uma execução que permanecesse sem
-evolução. Dessa forma, o \textit{early stopping} foi utilizado como um mecanismo prático de
-controle da duração do treinamento, e não como uma garantia matemática de convergência.
-
-Esse procedimento está relacionado ao comportamento de convergência discutido na
-Seção~\ref{sec:analise-treinamentos}, em que a redução das perdas de treinamento e validação
-e a posterior estabilização das métricas foram utilizadas para caracterizar a evolução dos
-modelos. A análise também se relaciona aos conceitos apresentados na
-Seção~\ref{subsec:dimensionamento}, segundo os quais os treinamentos insuficientes poderiam levar ao
-\textit{underfitting}, enquanto a continuidade excessiva dos treinamentos poderiam favorecer o
-\textit{overfitting}. Assim, o critério adotado para o \textit{patience} representa uma
-decisão experimental destinada a equilibrar essas duas possibilidades, permitindo que os modelos
-continuassem seu processo de aprendizagem sem prolongar indefinidamente o treinamento após
-períodos de estagnação.
+Esses resultados se relacionam ao comportamento discutido na
+Seção~\ref{sec:analise-treinamentos} e aos conceitos apresentados na
+Seção~\ref{subsec:dimensionamento}, segundo os quais treinamentos insuficientes podem levar ao
+\textit{underfitting}, enquanto a continuidade excessiva pode favorecer o \textit{overfitting}.
+Com \textit{batch size} 256, os modelos YOLO foram interrompidos cedo demais e o SSD não
+encontrou um ponto de estabilização dentro do limite de épocas. A configuração com
+\textit{batch size} 32 ofereceu, portanto, o melhor equilíbrio entre tempo de treinamento e
+desempenho, e o critério adotado para o \textit{patience} permitiu que os modelos continuassem
+aprendendo sem prolongar indefinidamente o treinamento após períodos de estagnação.
 
 % ------------------------------------------------------------
 % 5.5 Velocidade de Inferência
