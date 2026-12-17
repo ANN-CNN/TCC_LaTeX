@@ -41,11 +41,8 @@ ABNT front matter, included in order from `Principal.tex`:
 | `t2-fundamentacao.tex` | Theoretical background |
 | `t3-trabalhos.tex` | Related works |
 | `t4-material.tex` | Materials and methods |
-| `t5-cronograma.tex` | Schedule (Gantt chart) |
-| `t5-desenvolvimento.tex` | Development (currently commented out) |
-| `t6-resultados.tex` | Results |
-| `t7-conclusoes.tex` | Conclusions |
-| `t8-referencias.tex` | References section wrapper |
+| `t5-resultados.tex` | Results and discussion |
+| `t6-conclusoes.tex` | Conclusions |
 
 ### `pos/` — Post-textual elements
 
