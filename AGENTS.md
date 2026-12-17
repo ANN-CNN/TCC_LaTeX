@@ -42,6 +42,10 @@ e Blackwell G4.
 - Labels com prefixo: `cap:`, `sec:`, `subsec:`, `fig:`, `tab:`, `eq:`.
 - Toda figura/tabela tem `\caption`, `\label`, `\source{Autoria própria (ANO).}` e é
   referenciada no texto (`Tabela~\ref{...}`, `Figura~\ref{...}`).
+- **Toda tabela ou figura fica entre dois parágrafos:** o parágrafo imediatamente anterior a
+  apresenta (cita com `\ref` e diz o que ela mostra) e o parágrafo imediatamente posterior a
+  explica/interpreta. Com várias tabelas seguidas, o padrão fica: texto → tabela → explicação →
+  parágrafo que apresenta a próxima → próxima tabela → explicação.
 - Tabelas: ambiente `table[H]` com `booktabs` (`\toprule`, `\midrule`, `\bottomrule`),
   `\small`, `\centering`, seguidas de `\vspace{-1em}`.
 - Cada tabela tem um comentário acima no formato `% Tabela N - Nome descritivo`, com N igual

@@ -65,6 +65,7 @@
 *Detalhes técnicos de formatação impactam diretamente a nota final.*
 
 - [ ] **Figuras referenciadas:** Toda figura possui `\label{}` e é mencionada no texto com `\autoref{}` antes de aparecer?
+- [ ] **Apresentação e explicação de tabelas e figuras:** Toda tabela ou figura é precedida por um parágrafo que a apresenta (cita-a e diz o que ela mostra) e seguida imediatamente por um parágrafo que a explica e interpreta? Nunca duas tabelas/figuras em sequência sem texto entre elas, nem uma tabela/figura "solta" no fim de uma seção.
 - [ ] **Fonte das figuras:** Toda figura possui `\source{}` (ex: "Autoria própria (2025)" ou "Adaptado de AUTOR (Ano)")?
 - [ ] **Equações numeradas:** Todas as equações relevantes estão em ambiente `equation` com numeração automática?
 - [ ] **Siglas introduzidas:** Toda sigla é escrita por extenso na primeira ocorrência seguida da sigla entre parênteses (ex: "Rede Neural Convolucional (CNN)")? Após isso, usa-se apenas a sigla?
