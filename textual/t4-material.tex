@@ -46,9 +46,9 @@ computacional.
 % 4.2.1 Arquiteturas Selecionadas da Família YOLO
 \subsection{Arquiteturas Selecionadas da Família YOLO}
 
-Dentro da família YOLO, optou-se por avaliar as versões YOLOv5, YOLOv8 e YOLO11. O YOLOv5
+Dentro da família YOLO, optou-se por avaliar as versões YOLO5, YOLO8 e YOLO11. O YOLO5
 foi selecionado por sua ampla utilização e consolidação na literatura de visão computacional,
-servindo como referência para a comparação com versões posteriores. O YOLOv8 foi escolhido por
+servindo como referência para a comparação com versões posteriores. O YOLO8 foi escolhido por
 apresentar mudanças em relação à geração anterior, modificando a forma de extração e processamento 
 das características. A escolha do YOLO11 considerou sua posição como a versão mais recente já 
 consolidada no ecossistema Ultralytics à época da definição dos experimentos. Embora o YOLO26 
@@ -241,7 +241,7 @@ estimativa e uso nos treinamentos são detalhados na \autoref{sec:custo-computac
 % ------------------------------------------------------------
 \section[Definição e Otimização dos Hiperparâmetros]{Definição e Otimização dos\\Hiperparâmetros}
 Nesta etapa, foi realizada a definição estruturada dos hiperparâmetros experimentais para as
-arquiteturas YOLOv5, YOLOv8, YOLO11, SSD e Faster R-CNN. A calibragem adequada dessas
+arquiteturas YOLO5, YOLO8, YOLO11, SSD e Faster R-CNN. A calibragem adequada dessas
 variáveis de controle foi fundamental para otimizar o tempo de convergência, mitigar o risco de
 sobreajuste (\textit{overfitting}) e adaptar a carga computacional à infraestrutura de
 \textit{hardware} selecionada. Para garantir a equidade na comparação de desempenho entre os
@@ -282,7 +282,7 @@ treinamento, seleção dos pesos correspondentes à melhor época e avaliação 
 
 % 4.6.1 Procedimento para a Família YOLO
 \subsection{Procedimento para a Família YOLO}
-O treinamento das arquiteturas YOLOv5, YOLOv8 e YOLO11 foi realizado por meio dos métodos
+O treinamento das arquiteturas YOLO5, YOLO8 e YOLO11 foi realizado por meio dos métodos
 disponibilizados pelo \textit{framework} Ultralytics. Inicialmente, foi carregado o arquivo de
 configuração \texttt{data.yaml}, contendo os diretórios dos conjuntos de dados e as cinco
 classes selecionadas do COCO 2017. Em seguida, cada modelo foi inicializado a partir dos pesos
