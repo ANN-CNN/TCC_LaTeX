@@ -435,11 +435,11 @@ aprendendo sem prolongar indefinidamente o treinamento após períodos de estagn
 A velocidade de inferência é um aspecto importante na avaliação de modelos de detecção de objetos,
 pois está relacionada ao tempo necessário para processar uma imagem e realizar as respectivas
 predições. Dessa forma, essa análise permite comparar a eficiência computacional das arquiteturas
-avaliadas e verificar como o hardware utilizado influencia o tempo de processamento. Os resultados
-apresentados nesta seção consideram o tempo de inferência em milissegundos por imagem, permitindo
-estabelecer uma comparação entre os modelos, as GPUs e os tamanhos de lote utilizados durante o
-treinamento. Os resultados são apresentados nas Figuras~\ref{fig:inferencia-t4}
-e~\ref{fig:inferencia-g4}.
+avaliadas e verificar como o \textit{hardware} utilizado influencia o tempo de processamento. Os
+resultados apresentados nesta seção consideram o tempo de inferência em milissegundos por imagem
+dos treinamentos realizados com \textit{batch size} 32, com exceção do Faster R-CNN na T4, que foi
+executado com \textit{batch size} 8, conforme descrito na Seção~\ref{sec:resultados-gerais}. A
+Figura~\ref{fig:inferencia-t4} apresenta os tempos obtidos na GPU Tesla T4.
 
 % Estilo comum aos gráficos de velocidade de inferência
 \pgfplotsset{
@@ -485,6 +485,17 @@ e~\ref{fig:inferencia-g4}.
     \source{Autoria própria (2026). Faster R-CNN executado com \textit{batch size} 8 na T4.}
 \end{figure}
 
+Na T4, os modelos YOLO apresentaram os menores tempos de processamento, entre 4,50 e 7,80~ms
+por imagem, seguidos pelo SSD, com 14,70~ms. O Faster R-CNN registrou 138,32~ms por imagem, valor
+mais de nove vezes superior ao do SSD e o único acima da linha tracejada, que corresponde ao
+limite de 33,3~ms por imagem necessário para o processamento de 30 quadros por segundo (FPS),
+conforme discutido na Seção~\ref{subsec:tempo-treinamento-inferencia}.
+
+Os tempos obtidos na GPU Blackwell G4 são apresentados na Figura~\ref{fig:inferencia-g4}. Como
+os valores registrados nessa GPU são consideravelmente menores, o eixo vertical foi ajustado a
+uma escala própria, distinta da utilizada para a T4; por esse motivo, o limite de 30~FPS não
+aparece no gráfico, uma vez que todos os modelos permaneceram abaixo dele.
+
 \begin{figure}[H]
     \caption{Tempo de inferência por imagem na GPU Blackwell G4 (\textit{batch size} 32)}
     \label{fig:inferencia-g4}
@@ -498,23 +509,40 @@ e~\ref{fig:inferencia-g4}.
     \source{Autoria própria (2026).}
 \end{figure}
 
-Os resultados evidenciam que a GPU G4 apresentou tempos de inferência inferiores aos da T4 em todas
-as arquiteturas avaliadas. Os modelos YOLO apresentaram os menores tempos de processamento, seguidos
-pelo SSD, enquanto o Faster R-CNN registrou a maior latência, principalmente na T4. Na G4, a
-alteração do \textit{batch size} de 32 para 256 não provocou mudanças nos tempos registrados para
-os modelos YOLO e produziu apenas uma diferença pequena no SSD. Assim, os resultados indicam que a
-velocidade de inferência esteve mais relacionada à arquitetura e ao hardware utilizado do que à
-variação do \textit{batch size} adotado nos treinamentos.
+Como esperado, por se tratar de uma GPU com maior capacidade de processamento, o que também se
+refletiu nos tempos de treinamento apresentados na Seção~\ref{sec:convergencia-early-stopping}, a G4
+apresentou tempos de inferência inferiores aos da T4 em todas as arquiteturas avaliadas, mantendo a
+mesma ordem entre elas: os modelos YOLO registraram entre 0,70 e 1,00~ms por imagem, o SSD 2,29~ms e
+o Faster R-CNN 9,87~ms. A redução, contudo, não foi uniforme. Em relação à T4, o tempo de inferência
+diminuiu cerca de 6,4 vezes no YOLO5 e no SSD, 7,3 vezes no YOLO11 e 8,7 vezes no YOLO8, enquanto no
+Faster R-CNN a redução foi de aproximadamente 14 vezes.
 
-Considerando o requisito de aproximadamente 30 quadros já apresentado na Seção~\ref{subsec:tempo-treinamento-inferencia}, 
-o desempenho em tempo real variou expressivamente entre as arquiteturas avaliadas. 
-Os modelos da família YOLO destacaram-se pela maior consistência em ambas as GPUs,
-seguidos pelo SSD, que apresentou desempenho inferior, mas ainda compatível com o limiar
-estabelecido. Já o Faster R-CNN demonstrou comportamento instável, atingindo a taxa esperada na
-GPU G4, porém sofrendo com alta latência na T4. Contudo, como o estudo utilizou \textit{hardwares} de elevado
-desempenho computacional, esses resultados não asseguram a mesma eficiência em dispositivos de
-borda ou ambientes com recursos limitados, evidenciando que apenas a família YOLO manteve
-viabilidade irrestrita para inferência em tempo real entre os cenários testados.
+Em relação ao requisito de tempo real, o tempo de inferência variou de 4,50~ms (YOLO5) a 138,32~ms
+(Faster R-CNN) na T4 e de 0,70~ms (YOLO5) a 9,87~ms (Faster R-CNN) na G4. Convertidos em taxa de
+quadros por meio da Equação~\ref{eq:fps}, os valores obtidos na T4 correspondem a cerca de 222~FPS
+para o YOLO5, 137~FPS para o YOLO11, 128~FPS para o YOLO8 e 68~FPS para o SSD, todos acima do limiar
+de 30~FPS. O Faster R-CNN, por sua vez, alcançou cerca de 7~FPS na T4, abaixo do limiar, e
+aproximadamente 101~FPS na G4, de modo que sua viabilidade para aplicações em tempo real dependeu
+diretamente do \textit{hardware} utilizado.
+
+Na G4, as taxas de quadros foram consideravelmente superiores. O YOLO5 alcançou cerca de 1.429~FPS,
+o melhor resultado entre todas as configurações avaliadas, seguido pelo YOLO8, com aproximadamente
+1.111~FPS, e pelo YOLO11, com 1.000~FPS. O SSD atingiu cerca de 437~FPS e o Faster R-CNN,
+aproximadamente 101~FPS. Assim, mesmo o modelo mais lento nessa GPU operou a uma taxa mais de três
+vezes superior ao limiar de 30~FPS, enquanto os modelos YOLO o superaram em mais de 30 vezes. Nesse
+patamar, o tempo de inferência deixa de ser um fator limitante para o processamento de um único
+fluxo de vídeo, e a capacidade excedente poderia, em tese, ser aproveitada para processar imagens de
+múltiplas câmeras simultaneamente ou para adotar resoluções de entrada maiores. Observou-se ainda
+que, diferentemente da T4, na qual o YOLO11 foi ligeiramente mais rápido que o YOLO8, na G4 essa
+ordem se inverteu. Como a diferença foi de apenas 0,10~ms por imagem, ela pode estar associada a
+pequenas variações de medição nessa escala de tempo, e não a uma diferença relevante entre as
+arquiteturas.
+
+Contudo, como o estudo utilizou \textit{hardwares} de elevado desempenho computacional, esses
+resultados não asseguram a mesma eficiência em ambientes com recursos limitados. Nesses cenários, os
+modelos YOLO tendem a ser as opções mais adequadas, pois suas taxas de quadros ficaram mais
+distantes do limiar de 30~FPS, entre 128 e 222~FPS na T4, o que lhes confere maior folga para manter
+o processamento em tempo real mesmo diante de uma redução no desempenho do \textit{hardware}.
 
 % ------------------------------------------------------------
 % 5.6 Custo Computacional
