@@ -984,8 +984,23 @@ delimitadoras.
 O tempo de treinamento reflete o custo computacional global (em horas ou unidades de
 processamento). O tempo de inferência reflete a latência, medida em milissegundos por imagem
 (ms/img). Para que um modelo seja viável em aplicações de vídeo contínuo em tempo real, a
-literatura aponta que ele deve apresentar latências de inferência inferiores a 33 ms,
-garantindo o processamento de pelo menos 30 quadros por segundo \cite{redmon2016yolo}.
+literatura aponta que ele deve processar pelo menos 30 quadros por segundo (FPS)
+\cite{redmon2016yolo}. A taxa de quadros que um modelo é capaz de processar pode ser obtida a
+partir do tempo de inferência por imagem ($t_{\text{inf}}$), expresso em milissegundos, conforme a
+equação:
+
+\begin{equation}
+    \label{eq:fps}
+    \text{FPS} = \frac{1000}{t_{\text{inf}}}
+\end{equation}
+
+Dessa forma, para uma câmera que captura 30 quadros por segundo, um novo quadro é
+disponibilizado a cada 1/30 de segundo, e o modelo precisa concluir a inferência de cada imagem
+em até aproximadamente 33,3~ms. Um detector é considerado de tempo real quando o tempo total de
+processamento de um quadro é inferior ao intervalo entre quadros consecutivos
+\cite{yang2022streamyolo}. Caso esse tempo seja excedido, o detector deixa de acompanhar o fluxo
+de imagens, sendo necessário descartar quadros para evitar o acúmulo de atraso, o que reduz a
+precisão das detecções ao longo do vídeo \cite{lee2023roma}.
 
 % 2.9.2 Técnicas de Visualização
 \subsection{Técnicas de Visualização}
