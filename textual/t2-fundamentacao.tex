@@ -940,7 +940,39 @@ delimitadoras.
     \centering
     \caption{\textit{Average Precision} em diferentes limiares de IoU}
     \label{fig:map05095}
-    \includegraphics[width=1.0\textwidth]{media/MAP05-095.png}
+    \definecolor{apBarra}{RGB}{31,119,180}
+    \begin{tikzpicture}
+        \begin{axis}[
+            ybar,
+            width=\textwidth,
+            height=0.4\textwidth,
+            bar width=24pt,
+            ymin=0, ymax=1.05,
+            ytick={0,0.2,...,1},
+            xtick=data,
+            enlarge x limits=0.07,
+            xticklabel style={font=\small\sffamily,
+                /pgf/number format/.cd, fixed, fixed zerofill, precision=2, use comma,
+                assume math mode},
+            yticklabel style={font=\small\sffamily,
+                /pgf/number format/.cd, fixed, fixed zerofill, precision=1, use comma,
+                assume math mode},
+            xlabel={Limiar de IoU},
+            ylabel={Average Precision (AP)},
+            label style={font=\small},
+            nodes near coords,
+            every node near coord/.append style={font=\small\sffamily,
+                /pgf/number format/.cd, fixed, fixed zerofill, precision=2, use comma,
+                assume math mode},
+            ymajorgrids,
+            grid style={dashed, gray!30},
+        ]
+            \addplot[fill=apBarra, draw=black] coordinates {
+                (0.50,0.88) (0.55,0.84) (0.60,0.80) (0.65,0.76) (0.70,0.71)
+                (0.75,0.66) (0.80,0.61) (0.85,0.56) (0.90,0.50) (0.95,0.43)
+            };
+        \end{axis}
+    \end{tikzpicture}
     \legend{Fonte: autoria própria.}
 \end{figure}
 %%%%%%%%%%%%%%%%%%%% Figure/Image MAP05@095 ends here %%%%%%%%%%%%%%%%%%%%
