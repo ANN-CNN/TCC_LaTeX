@@ -51,6 +51,9 @@ e Blackwell G4.
 - Cada tabela tem um comentário acima no formato `% Tabela N - Nome descritivo`, com N igual
   à numeração real do PDF. Renumere esses comentários ao adicionar ou remover tabelas.
 - Citações: `\cite{}` (parentético), `\citeonline{}` (autor no texto).
+- **Referência nova no `.bib` vai na categoria certa**, ao final dela (artigos, teses, dissertações,
+  TCC, livros, conferências, recursos online), nunca no fim do arquivo. As categorias são os
+  blocos de comentário do `Referencias.bib`; detalhes em [`structure.md`](.harness/steering/structure.md).
 - **Nunca renomeie uma chave do `.bib` sem antes rodar `grep -rn "chave" textual/`.** Se ela
   estiver em uso, adapte os `\cite{}` à chave existente, não o contrário.
 

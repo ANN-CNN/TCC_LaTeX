@@ -62,3 +62,23 @@ All images referenced via `\includegraphics{}`. Current assets include architect
 - **Custom commands:** Defined in `configuracao.tex` — e.g., `\sigla{}{}`, `\simbolo{}{}{}`, `\citeauthorandyear{}`.
 - **Language:** All academic prose in Brazilian Portuguese. Chapter/section titles are auto-uppercased by the class.
 - **New packages:** Add to `pendencias.tex`, not directly to `configuracao.tex`.
+
+## `Referencias.bib` organization
+
+The `.bib` file is split into categories by comment banners (`% ===...` / `% CATEGORY` /
+`% ===...`). Every new entry goes **inside the category that matches its type**, appended
+**at the end of that category** (just before the next banner). Never append new entries at the
+end of the file.
+
+| Banner (in file order) | What goes there | Entry type used |
+|---|---|---|
+| `ARTIGOS CIENTÍFICOS (PERIÓDICOS/JOURNALS)` | Journal articles and arXiv preprints | `@article` |
+| `TESES (DOUTORADO)` | PhD theses (currently empty, placeholder comment) | `@phdthesis` |
+| `DISSERTAÇÕES (MESTRADO)` | Master's dissertations | `@mastersthesis` |
+| `TCC (GRADUAÇÃO)` | Undergraduate theses (TCC) | `@misc` |
+| `LIVROS` | Books | `@book` |
+| `ARTIGOS EM CONFERÊNCIAS (PROCEEDINGS)` | Conference papers (CVPR, ECCV, WACV, NeurIPS...) | `@inproceedings` |
+| `RECURSOS ONLINE E DOCUMENTAÇÃO` | Websites, framework docs, blogs, tools | `@misc` / `@online` (with exact access date) |
+
+Pick the category by what the work **is**, not by the entry type alone (e.g. an arXiv preprint
+is an `@article` under journal articles; a TCC is `@misc` under `TCC (GRADUAÇÃO)`).
