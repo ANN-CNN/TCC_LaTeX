@@ -438,102 +438,65 @@ predições. Dessa forma, essa análise permite comparar a eficiência computaci
 avaliadas e verificar como o hardware utilizado influencia o tempo de processamento. Os resultados
 apresentados nesta seção consideram o tempo de inferência em milissegundos por imagem, permitindo
 estabelecer uma comparação entre os modelos, as GPUs e os tamanhos de lote utilizados durante o
-treinamento. Os resultados são apresentados nas Tabelas~\ref{tab:inferencia-yolo5}
-a~\ref{tab:inferencia-faster-rcnn}.
+treinamento. Os resultados são apresentados nas Figuras~\ref{fig:inferencia-t4}
+e~\ref{fig:inferencia-g4}.
 
-% Tabela 7 - Inferência YOLO5
-\begin{table}[H]
-    \caption{Velocidade de inferência do YOLO5}
-    \label{tab:inferencia-yolo5}
-    \centering
-    \small
-    \begin{tabular}{lcc}
-        \toprule
-        \textbf{Configuração} & \textbf{Batch size} & \textbf{Tempo de inferência (ms/imagem)} \\
-        \midrule
-        YOLO5 - T4  & 32  & 4,50 \\
-        YOLO5 - G4  & 32  & 0,70 \\
-        YOLO5 - G4  & 256 & 0,70 \\
-        \bottomrule
-    \end{tabular}
-    \source{Autoria própria (2025).}
-\end{table}
-\vspace{-1em}
+% Estilo comum aos gráficos de velocidade de inferência
+\pgfplotsset{
+    inferencia/.style={
+        ybar,
+        width=\textwidth,
+        height=11cm,
+        bar width=36pt,
+        symbolic x coords={v5,v8,v11,ssd,frcnn},
+        xtick=data,
+        xticklabels={YOLO5, YOLO8, YOLO11, SSD, Faster R-CNN},
+        xticklabel style={align=center, font=\small},
+        yticklabel style={font=\small\sffamily,
+            /pgf/number format/.cd, use comma, assume math mode},
+        enlarge x limits=0.14,
+        ylabel={Tempo de inferência (ms/imagem)},
+        ylabel style={font=\small},
+        nodes near coords,
+        point meta=rawy,
+        every node near coord/.append style={font=\small\sffamily, fill=white, inner sep=1pt,
+            /pgf/number format/.cd, fixed, fixed zerofill, precision=2, use comma,
+            assume math mode},
+        axis x line*=bottom,
+        axis y line*=left,
+        ymajorgrids,
+        grid style={gray!25},
+    },
+}
 
-% Tabela 8 - Inferência YOLO8
-\begin{table}[H]
-    \caption{Velocidade de inferência do YOLO8}
-    \label{tab:inferencia-yolo8}
+\begin{figure}[H]
+    \caption{Tempo de inferência por imagem na GPU Tesla T4 (\textit{batch size} 32)}
+    \label{fig:inferencia-t4}
     \centering
-    \small
-    \begin{tabular}{lcc}
-        \toprule
-        \textbf{Configuração} & \textbf{Batch size} & \textbf{Tempo de inferência (ms/imagem)} \\
-        \midrule
-        YOLO8 - T4  & 32  & 7,80 \\
-        YOLO8 - G4  & 32  & 0,90 \\
-        YOLO8 - G4  & 256 & 0,90 \\
-        \bottomrule
-    \end{tabular}
-    \source{Autoria própria (2025).}
-\end{table}
-\vspace{-1em}
+    \begin{tikzpicture}
+        \begin{axis}[inferencia, ymin=0, ymax=160, ytick={0,20,...,160}]
+            \addplot[fill=blue!55!black!70, draw=blue!40!black]
+                coordinates {(v5,4.50) (v8,7.80) (v11,7.30) (ssd,14.70) (frcnn,138.32)};
+            \draw[dashed, thick, red!70!black]
+                ({rel axis cs:0,0}|-{axis cs:v5,33.3}) -- ({rel axis cs:1,0}|-{axis cs:v5,33.3})
+                node[pos=0.02, above right, font=\small, red!70!black] {30 FPS (33,3 ms)};
+        \end{axis}
+    \end{tikzpicture}
+    \source{Autoria própria (2026). Faster R-CNN executado com \textit{batch size} 8 na T4.}
+\end{figure}
 
-% Tabela 9 - Inferência YOLO11
-\begin{table}[H]
-    \caption{Velocidade de inferência do YOLO11}
-    \label{tab:inferencia-yolo11}
+\begin{figure}[H]
+    \caption{Tempo de inferência por imagem na GPU Blackwell G4 (\textit{batch size} 32)}
+    \label{fig:inferencia-g4}
     \centering
-    \small
-    \begin{tabular}{lcc}
-        \toprule
-        \textbf{Configuração} & \textbf{Batch size} & \textbf{Tempo de inferência (ms/imagem)} \\
-        \midrule
-        YOLO11 - T4  & 32  & 7,30 \\
-        YOLO11 - G4  & 32  & 1,00 \\
-        YOLO11 - G4  & 256 & 1,00 \\
-        \bottomrule
-    \end{tabular}
-    \source{Autoria própria (2025).}
-\end{table}
-\vspace{-1em}
-
-% Tabela 10 - Inferência SSD
-\begin{table}[H]
-    \caption{Velocidade de inferência do SSD}
-    \label{tab:inferencia-ssd}
-    \centering
-    \small
-    \begin{tabular}{lcc}
-        \toprule
-        \textbf{Configuração} & \textbf{Batch size} & \textbf{Tempo de inferência (ms/imagem)} \\
-        \midrule
-        SSD - T4  & 32  & 14,70 \\
-        SSD - G4  & 32  & 2,29 \\
-        SSD - G4  & 256 & 2,34 \\
-        \bottomrule
-    \end{tabular}
-    \source{Autoria própria (2025).}
-\end{table}
-\vspace{-1em}
-
-% Tabela 11 - Inferência Faster R-CNN
-\begin{table}[H]
-    \caption{Velocidade de inferência do Faster R-CNN}
-    \label{tab:inferencia-faster-rcnn}
-    \centering
-    \small
-    \begin{tabular}{lcc}
-        \toprule
-        \textbf{Configuração} & \textbf{Batch size} & \textbf{Tempo de inferência (ms/imagem)} \\
-        \midrule
-        Faster R-CNN - T4 & 8  & 138,32 \\
-        Faster R-CNN - G4 & 32 & 9,87 \\
-        \bottomrule
-    \end{tabular}
-    \source{Autoria própria (2025).}
-\end{table}
-\vspace{-1em}
+    \begin{tikzpicture}
+        \begin{axis}[inferencia, ymin=0, ymax=12, ytick={0,2,...,12}]
+            \addplot[fill=teal!70!black!70, draw=teal!50!black]
+                coordinates {(v5,0.70) (v8,0.90) (v11,1.00) (ssd,2.29) (frcnn,9.87)};
+        \end{axis}
+    \end{tikzpicture}
+    \source{Autoria própria (2026).}
+\end{figure}
 
 Os resultados evidenciam que a GPU G4 apresentou tempos de inferência inferiores aos da T4 em todas
 as arquiteturas avaliadas. Os modelos YOLO apresentaram os menores tempos de processamento, seguidos
@@ -567,7 +530,7 @@ Para essa comparação, foram considerados os valores informados pelo ambiente p
 Tesla T4 e para a Blackwell G4, permitindo estimar o custo de execuções com diferentes
 quantidades de épocas, conforme apresentado na Tabela~\ref{tab:custo-computacional}.
 
-% Tabela 12 - Custo Computacional
+% Tabela 7 - Custo Computacional
 \begin{table}[H]
     \caption{Estimativa de tempo e custo computacional por quantidade de épocas}
     \label{tab:custo-computacional}
