@@ -550,13 +550,14 @@ o processamento em tempo real mesmo diante de uma redução no desempenho do \te
 \section{Custo Computacional}
 \label{sec:custo-computacional}
 
-O custo computacional é um aspecto relevante na avaliação dos experimentos, pois permite
-relacionar o tempo de execução dos treinamentos ao consumo de Unidades de Computação (UC)
-disponibilizadas pelo Google Colab. Dessa forma, a análise considera tanto o custo horário
-das GPUs utilizadas quanto o tempo necessário para a execução das épocas de treinamento.
-Para essa comparação, foram considerados os valores informados pelo ambiente para a GPU
-Tesla T4 e para a Blackwell G4, permitindo estimar o custo de execuções com diferentes
-quantidades de épocas, conforme apresentado na Tabela~\ref{tab:custo-computacional}.
+O custo computacional é um aspecto relevante na avaliação dos experimentos, pois relaciona o tempo
+de execução dos treinamentos ao consumo de Unidades de Computação (UC) do Google Colab, apresentadas
+na Seção~\ref{sec:definicao-hardware}. Antes da execução do protocolo principal, o ambiente indicava
+consumo de 1,07 UC/h para a Tesla T4 e de 8,90 UC/h para a Blackwell G4. Para comparar as duas GPUs
+em treinamentos de maior duração, realizou-se uma extrapolação linear a partir do tempo observado
+em uma época preliminar do YOLO8 em cada \textit{hardware}: aproximadamente 3 minutos na T4 e 0,42
+minuto na G4. A Tabela~\ref{tab:custo-computacional} apresenta o tempo total e o consumo de UC
+projetados para diferentes quantidades de épocas.
 
 % Tabela 7 - Custo Computacional
 \begin{table}[H]
@@ -572,6 +573,7 @@ quantidades de épocas, conforme apresentado na Tabela~\ref{tab:custo-computacio
         1     &     3,00 &  0,05 &   0,42 &  0,06 \\
         10    &    30,00 &  0,54 &   4,20 &  0,62 \\
         100   &   300,00 &  5,35 &  42,00 &  6,23 \\
+        200   &   600,00 & 10,70 &  84,00 & 12,46 \\
         500   & 1.500,00 & 26,75 & 210,00 & 31,15 \\
         1.000 & 3.000,00 & 53,50 & 420,00 & 62,30 \\
         \bottomrule
@@ -580,20 +582,25 @@ quantidades de épocas, conforme apresentado na Tabela~\ref{tab:custo-computacio
 \end{table}
 \vspace{-1em}
 
-Os valores de custo horário foram obtidos diretamente do ambiente Google Colab, que indicava
-consumo de 1,07 UC/h para a Tesla T4 e 8,90 UC/h para a Blackwell G4. Para avaliar o
-comportamento das duas GPUs em treinamentos de maior duração, foi realizada uma extrapolação
-matemática a partir do tempo observado para a execução de uma época do YOLO8 em cada
-\textit{hardware}. Na T4, uma época apresentou duração aproximada de 3 minutos, enquanto na
-G4 o tempo observado foi de aproximadamente 0,42 minuto. A partir desses valores, foram
-projetados o tempo total e o consumo de UC para diferentes quantidades de épocas.
+A projeção evidencia o \textit{trade-off} entre as duas GPUs. Embora o custo horário da G4 seja
+cerca de 8,3 vezes maior, sua velocidade de processamento compensou grande parte dessa diferença,
+de modo que o consumo por época ficou apenas cerca de 16\% acima do da T4, enquanto o tempo de
+execução foi reduzido em aproximadamente 7,1 vezes. No limite de 200 épocas definido para o
+protocolo, a T4 demandaria cerca de 600 minutos (10 horas) e 10,70 UC, ao passo que a G4
+realizaria o mesmo treinamento em 84 minutos, com 12,46 UC. Além disso, o plano gratuito
+interrompia as sessões após cerca de uma hora e meia de processamento contínuo, conforme
+descrito na Seção~\ref{sec:definicao-hardware}. Assim, o fator limitante não foi o consumo de
+UC, mas o tempo de execução, o que tornou a G4 a opção mais adequada às condições do
+experimento.
 
-A extrapolação foi importante para a definição da infraestrutura utilizada nos experimentos,
-principalmente porque os treinamentos previstos poderiam alcançar até 200 épocas. Embora o
-custo por hora da G4 fosse superior ao da T4, a diferença no tempo de execução foi
-significativa. Na projeção para 100 épocas, por exemplo, a T4 necessitaria de aproximadamente
-300 minutos, enquanto a G4 realizaria o mesmo número de épocas em cerca de 42 minutos. Essa
-diferença tornou a G4 mais adequada às condições do nosso experimento.
+Os tempos medidos posteriormente confirmaram a projeção. Conforme apresentado na
+Seção~\ref{sec:convergencia-early-stopping}, o YOLO8 demandou aproximadamente 2,8 minutos por
+época na T4 e 0,36 minuto na G4, valores ligeiramente inferiores aos estimados, o que indica
+que a extrapolação foi conservadora. Ressalta-se que a projeção considera apenas o
+tempo de treinamento, sem incluir a preparação do ambiente, os testes de inferência e o tempo
+ocioso das sessões, de modo que o consumo real tende a ser superior. Além disso, por ter sido baseada no YOLO8, a extrapolação não representa todas as
+arquiteturas, o Faster R-CNN, por exemplo, demandou cerca de 3,4 minutos por época na G4, valor
+aproximadamente nove vezes superior ao do YOLO8.
 
 % ------------------------------------------------------------
 % 5.7 Comparação das Detecções
