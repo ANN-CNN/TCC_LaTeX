@@ -610,9 +610,9 @@ aproximadamente nove vezes superior ao do YOLO8.
 
 A comparação das detecções complementa a análise quantitativa apresentada nas seções
 anteriores, permitindo observar de forma mais detalhada o comportamento dos modelos na
-identificação e classificação dos objetos. Para isso, são analisadas as matrizes de
+identificação e classificação dos objetos. Para isso, foram analisadas as matrizes de
 confusão, as curvas Precisão-\textit{Recall} e exemplos visuais das detecções realizadas
-no conjunto de testes. Dessa forma, busca-se identificar diferenças no desempenho das
+no conjunto de testes. Dessa forma, buscou-se identificar diferenças no desempenho das
 arquiteturas quanto aos acertos, erros de classificação e capacidade de detecção das
 diferentes classes avaliadas.
 
@@ -620,12 +620,20 @@ diferentes classes avaliadas.
 \subsection{Matriz de Confusão}
 \label{subsec:matriz-confusao}
 
-A matriz de confusão permite observar de forma detalhada o comportamento de cada modelo na
-classificação das classes avaliadas, evidenciando a distribuição dos acertos e dos erros de
-classificação. Sua análise possibilita identificar as classes com maior ocorrência de
-predições corretas, bem como possíveis confusões entre categorias. As matrizes de confusão
-dos modelos da família YOLO, SSD e Faster R-CNN são apresentadas, respectivamente, nas
-Figuras~\ref{fig:confusion-yolo8}, \ref{fig:confusion-ssd} e~\ref{fig:confusion-faster}.
+A matriz de confusão permitiu observar de forma detalhada o comportamento de cada modelo na
+detecção das classes avaliadas, evidenciando a distribuição dos acertos e dos erros. Sua análise
+possibilitou identificar as classes com maior proporção de predições corretas, bem como possíveis
+confusões entre categorias. Foram analisadas as matrizes do SSD, do Faster R-CNN e do YOLO8, este
+último como representante da família YOLO, por ter sido também o modelo adotado na análise da
+Seção~\ref{sec:analise-treinamentos}.
+
+Nas três matrizes, as colunas correspondem às classes reais e as linhas, às classes preditas.
+Diferentemente do exemplo da Figura~\ref{fig:matrix-confusion-normalized}, os valores foram
+normalizados por coluna. Assim, a diagonal principal indica a proporção de objetos de cada classe
+detectados corretamente, o que equivale ao \textit{Recall} por classe. A linha \textit{background}
+reúne os objetos que não foram detectados (falsos negativos), enquanto a coluna \textit{background}
+mostra como as detecções sem objeto correspondente (falsos positivos) se distribuíram entre as
+classes. A Figura~\ref{fig:confusion-yolo8} apresenta a matriz de confusão do YOLO8.
 
 % Figura - Matriz de confusão YOLO8
 \begin{figure}[H]
@@ -636,6 +644,17 @@ Figuras~\ref{fig:confusion-yolo8}, \ref{fig:confusion-ssd} e~\ref{fig:confusion-
     \source{Autoria própria (2025).}
 \end{figure}
 
+O YOLO8 apresentou valores entre 0,50 e 0,77 na diagonal principal. O melhor resultado ocorreu na
+classe ônibus 0,77, seguida por motocicleta 0,65, carro 0,57, pessoa 0,54 e bicicleta
+0,50. As confusões entre classes foram quase nulas, limitadas a 0,01 entre bicicleta e
+motocicleta e entre ônibus e carro. O principal erro do modelo foi, portanto, a ausência de
+detecção: a linha \textit{background} variou de 0,23 em ônibus, a 0,50 em bicicleta, o que
+significa que metade das bicicletas não foi detectada. Quanto aos falsos positivos, 50\%
+corresponderam à classe pessoa e 31\% à classe carro, que são também as mais numerosas do
+\textit{dataset}, conforme a Figura~\ref{fig:instancias}.
+
+A matriz de confusão do SSD é apresentada na Figura~\ref{fig:confusion-ssd}.
+
 % Figura - Matriz de confusão SSD
 \begin{figure}[H]
     \caption{Matriz de confusão do SSD}
@@ -644,6 +663,17 @@ Figuras~\ref{fig:confusion-yolo8}, \ref{fig:confusion-ssd} e~\ref{fig:confusion-
     \includegraphics[width=0.80\textwidth]{media/confusion_matrix_ssd.png}
     \source{Autoria própria (2025).}
 \end{figure}
+
+O SSD obteve os menores valores na diagonal principal, entre 0,34 e 0,68. Apenas a classe ônibus
+superou 0,50, enquanto carro 0,34, bicicleta 0,37 e pessoa 0,39 tiveram os piores
+resultados. Nessas três classes, a linha \textit{background} variou de 0,61 a 0,66, o que indica que
+mais de 60\% dos objetos não foram identificados pelo modelo. Como as confusões entre classes não
+passaram de 0,02, a limitação do SSD esteve em localizar os objetos, e não em classificá-los.
+O contraste entre ônibus, geralmente maiores na imagem, e as demais classes é coerente com a
+dificuldade da arquitetura em detectar objetos pequenos \cite{liu2016ssd}, já discutida na
+Seção~\ref{sec:resultados-gerais}.
+
+Por fim, a Figura~\ref{fig:confusion-faster} apresenta a matriz de confusão do Faster R-CNN.
 
 % Figura - Matriz de confusão Faster R-CNN
 \begin{figure}[H]
@@ -654,22 +684,35 @@ Figuras~\ref{fig:confusion-yolo8}, \ref{fig:confusion-ssd} e~\ref{fig:confusion-
     \source{Autoria própria (2025).}
 \end{figure}
 
-As matrizes de confusão apresentadas nas Figuras~\ref{fig:confusion-yolo8},
-\ref{fig:confusion-ssd} e~\ref{fig:confusion-faster} permitem comparar o comportamento dos
-modelos YOLO8, SSD e Faster R-CNN em relação às classes avaliadas. O Faster R-CNN
-apresentou os maiores valores na diagonal principal, seguido pelo YOLO8, enquanto o SSD
-apresentou os menores valores. 
+O Faster R-CNN apresentou resultados muito superiores aos dos demais modelos na diagonal principal,
+com valores entre 0,84 e 0,94. Seu pior resultado, em bicicleta 0,84, superou o melhor resultado
+do YOLO8 e do SSD, ambos em ônibus 0,77 e 0,68. Em relação ao YOLO8, a vantagem foi de 34 p.p. em
+pessoa e bicicleta, 32 p.p. em carro, 20 p.p. em motocicleta e 17 p.p. em ônibus. Em relação ao SSD,
+variou de 26 p.p. em ônibus a 55 p.p. em carro. A linha \textit{background} ficou entre 0,05 e
+0,14, o que mostra que poucos objetos deixaram de ser detectados. As confusões entre classes também
+foram pequenas, com máximo de 0,03, referente a motocicletas classificadas como bicicletas.
 
-Em relação ao \textit{background}, o SSD apresentou os maiores valores na linha correspondente, 
-variando de 0,30 a 0,66, indicando maior quantidade de objetos que deixaram de ser detectados. 
-No YOLO8, esses valores foram menores, variando de 0,23 a 0,50, enquanto o Faster R-CNN apresentou 
-comportamento mais preciso, com valores entre 0,05 e 0,14.
+Essa diferença pode ser explicada pela arquitetura de dois estágios. A rede de proposta de regiões
+seleciona previamente as áreas com maior probabilidade de conter objetos, e somente depois ocorrem
+a classificação e o refinamento das caixas delimitadoras \cite{ren2017faster}. Esse processo
+favorece a cobertura dos objetos, inclusive em classes nas quais os detectores de estágio único
+tiveram maior dificuldade, como bicicleta e pessoa.
 
-As confusões entre as classes permaneceram reduzidas nos três modelos, com poucas
-ocorrências fora da diagonal principal. Dessa forma, o Faster R-CNN apresentou o
-comportamento mais consistente na classificação das classes, seguido pelo YOLO8, enquanto
-o SSD demonstrou maior dificuldade, principalmente na detecção dos objetos em relação ao
-\textit{background}.
+A vantagem observada na matriz, contudo, não se repetiu em todas as métricas da
+Seção~\ref{sec:resultados-gerais}. Ela apareceu no \textit{Recall}, que mede a mesma propriedade da
+diagonal principal: 82,39\% no Faster R-CNN, contra 60,10\% no YOLO8 e 24,90\% no SSD. Na Precisão,
+a ordem se inverteu, com 60,71\% no Faster R-CNN, 85,20\% no YOLO8 e 87,03\% no SSD. Isso significa
+que, a cada 100 detecções, cerca de 39 do Faster R-CNN foram falsos positivos, contra 15 do YOLO8 e
+13 do SSD. Como o \textit{F1-Score} é a média harmônica entre Precisão e \textit{Recall}, o ganho em
+uma métrica foi compensado pela perda na outra, e o Faster R-CNN 69,91\% terminou praticamente
+empatado com o YOLO8 70,48\%.
+
+Em síntese, os três modelos raramente confundiram uma classe com outra, e a diferença entre eles
+esteve na capacidade de encontrar os objetos. O Faster R-CNN foi o que menos deixou de detectar,
+ao custo de mais detecções incorretas, o que o favorece em aplicações nas quais a omissão de um
+objeto é mais grave do que um alarme falso. O YOLO8 ofereceu um comportamento mais equilibrado
+entre omissões e falsos positivos, enquanto o SSD, apesar da alta Precisão, foi limitado pela
+quantidade de objetos não detectados.
 
 \clearpage % Força quebra de página, iniciando o parágrafo no topo da próxima página.
 % 5.7.2 Curva Precisão-Recall
