@@ -48,6 +48,12 @@
 - [ ] **Estrangeirismos:** Todos os jargões em inglês obrigatórios na computação (*framework, dataset, batch size, overfitting, ground truth, early stopping, backbone, trade-off, pipeline*) estão rigorosamente em **itálico**?
 - [ ] **Concisão:** Elimine pleonasmos e floreios. (Ex: "Há anos atrás", "Conclusão final", "Resultados obtidos" — se é resultado, obviamente foi obtido).
 - [ ] **Termos técnicos consistentes:** "caixa delimitadora" vs. "*bounding box*", "*ground truth*" vs. "gabarito" — escolha um padrão e mantenha-o em todo o texto.
+- [ ] **Dois-pontos:** O texto evita ":" no meio da prosa, preferindo ponto final e nova frase?
+  - ❌ *Evitar:* "O YOLO8 manteve Precisão alta em toda a faixa que alcançou: na curva média, ..."
+  - ✅ *Preferir:* "O YOLO8 manteve Precisão alta em toda a faixa que alcançou. Na curva média, ..."
+- [ ] **Objetividade:** O texto evita advérbios e adjetivos subjetivos ou imprecisos ("expressiva", "significativamente", "drasticamente")? A escrita científica deve priorizar a objetividade, a precisão e a fundamentação das afirmações.
+  - ❌ *Evitar:* "uma perda expressiva de Precisão"
+  - ✅ *Preferir:* "a Precisão caiu de cerca de 90% para cerca de 70%"
 
 ## 5. Referencial Teórico e Citações (Blindagem Anti-Plágio)
 *Cada afirmação técnica forte que não é fruto direto do seu experimento precisa de um "padrinho" bibliográfico.*

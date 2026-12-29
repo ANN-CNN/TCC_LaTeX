@@ -35,6 +35,12 @@ e Blackwell G4.
 - Interprete os números (trade-offs, hipóteses para anomalias), não apenas narre tabelas.
 - Mantenha os termos consistentes no texto todo (ex.: escolha "caixa delimitadora" ou
   "*bounding box*" e não alterne).
+- Evite dois-pontos (":") no meio da prosa. Prefira ponto final e nova frase, ou uma conjunção.
+  Ex.: "em toda a faixa que alcançou: na curva média, ..." vira "em toda a faixa que alcançou. Na
+  curva média, ...".
+- Evite advérbios e adjetivos subjetivos ou imprecisos ("expressiva", "significativamente",
+  "drasticamente", "muito superior"). A escrita científica prioriza objetividade, precisão e
+  fundamentação; no lugar deles, informe o valor ou a diferença medida.
 
 ## Regras de LaTeX
 
