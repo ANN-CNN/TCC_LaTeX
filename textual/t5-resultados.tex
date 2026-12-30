@@ -810,79 +810,62 @@ ocorreu, mas somente depois que a maior parte dos objetos já havia sido detecta
 \subsection{Análise das Detecções}
 \label{subsec:analise-deteccoes}
 
-A análise das detecções consiste na inspeção visual realizada pelos modelos em imagens do
-conjunto de testes, por meio da projeção das caixas delimitadoras preditas sobre as imagens
-originais e de sua comparação com as anotações reais. Essa abordagem permite examinar
-visualmente a correspondência entre as detecções e os objetos presentes nas imagens,
-complementando as métricas quantitativas apresentadas anteriormente e permitindo observar o
-comportamento das arquiteturas em amostras aleatórias do conjunto de testes. Os resultados
-dessa análise são apresentados para os modelos YOLO8, SSD e Faster R-CNN, respectivamente,
-nas Figuras~\ref{fig:val-yolo8}, \ref{fig:val-ssd} e~\ref{fig:val-faster}.
+A análise das detecções consistiu na inspeção visual das caixas delimitadoras preditas pelos
+modelos, comparadas às anotações reais. Para que a comparação ocorresse nas mesmas condições,
+utilizou-se uma única imagem, presente no conjunto de testes dos três modelos, com o limiar de
+confiança de 0,5 adotado na Seção~\ref{sec:resultados-gerais}. A imagem foi selecionada somente a
+partir das anotações, antes da execução dos modelos, por reunir pelo menos três classes e objetos de
+tamanhos distintos. A cena contém 11 objetos anotados, sendo sete carros, duas pessoas, uma
+motocicleta e uma bicicleta. A Figura~\ref{fig:deteccoes-comparacao} apresenta as anotações reais e
+as detecções do YOLO8, do SSD e do Faster R-CNN. As cores identificam as classes e os percentuais
+indicam a confiança de cada detecção, omitida nos objetos menores para não encobri-los.
 
-% Figura - Detecções YOLO8
+% Figura - Comparação das detecções
 \begin{figure}[H]
-    \caption{Amostras de detecções do YOLO8 no conjunto de testes}
-    \label{fig:val-yolo8}
+    \caption{Comparação das detecções na mesma imagem do conjunto de testes}
+    \label{fig:deteccoes-comparacao}
     \centering
-    \includegraphics[width=1.0\textwidth]{media/val_pred_yolo8.png}
-    \source{Autoria própria (2025).}
+    \includegraphics[width=\textwidth]{media/deteccoes_comparacao.png}
+    \source{Autoria própria (2026).}
 \end{figure}
 
-% Figura - Detecções SSD
-\begin{figure}[H]
-    \caption{Amostras de detecções do SSD no conjunto de testes}
-    \label{fig:val-ssd}
-    \centering
-    \includegraphics[width=1.0\textwidth]{media/val_pred_ssd.png}
-    \source{Autoria própria (2025).}
-\end{figure}
+Considerou-se correta a detecção com a mesma classe da anotação e IoU de pelo menos 0,5. Por esse
+critério, o Faster R-CNN detectou 10 dos 11 objetos, com dois falsos positivos. O YOLO8 detectou sete,
+com um falso positivo, e o SSD detectou três, também com um falso positivo. As duas pessoas e o carro
+mais próximo foram detectados pelos três modelos. As diferenças ocorreram nos carros ao fundo, na
+bicicleta e na motocicleta, que o SSD reconheceu, mas com sobreposição insuficiente em relação à
+anotação.
 
-% Figura - Detecções Faster R-CNN
-\begin{figure}[H]
-    \caption{Amostras de detecções do Faster R-CNN no conjunto de testes}
-    \label{fig:val-faster}
-    \centering
-    \includegraphics[width=1.0\textwidth]{media/val_pred_faster.png}
-    \source{Autoria própria (2025).}
-\end{figure}
+Os seis carros ao fundo, à esquerda, são os menores objetos da cena. O Faster R-CNN detectou os seis,
+o YOLO8 detectou três e o SSD, nenhum. O tamanho dos objetos afetou, portanto, os três modelos, mas em
+graus distintos. No YOLO8, os três carros perdidos foram o mais distante e dois parcialmente
+encobertos. No Faster R-CNN, a confiança caiu para 69\% no carro mais distante, enquanto no mais
+próximo foi de 96\%. No SSD, o efeito foi maior, o que é coerente com a limitação da arquitetura com
+objetos pequenos \cite{liu2016ssd} e com a sua entrada de menor resolução, na qual os carros ao fundo
+ficam ainda menores do que nos outros dois modelos.
 
-Inicialmente, observa-se uma diferença na forma de apresentação dos resultados. Nas
-Figuras~\ref{fig:val-ssd} e~\ref{fig:val-faster}, referentes aos modelos SSD e Faster
-R-CNN, cada amostra é apresentada em três painéis: a imagem original, as anotações reais
-(\textit{ground truth}) e as predições realizadas pelo modelo. Já na
-Figura~\ref{fig:val-yolo8}, referente ao YOLO8, as detecções são apresentadas em uma
-composição de múltiplas imagens, gerada por meio das ferramentas de visualização da
-biblioteca Ultralytics. Essa diferença está relacionada aos procedimentos utilizados para
-gerar e organizar as visualizações, não representando, por si só, uma diferença na
-capacidade de detecção das arquiteturas.
+Na bicicleta, o SSD não realizou detecção, enquanto o YOLO8 e o Faster R-CNN a detectaram com confiança
+de 90\% e 92\%. Nos dois casos, porém, a caixa incluiu o reboque acoplado, que não faz parte da
+anotação. A sobreposição foi insuficiente, e cada detecção gerou um falso positivo e um falso negativo,
+embora a bicicleta tenha sido reconhecida. Esse caso mostra que parte dos erros contabilizados
+decorre da delimitação adotada na anotação, e não da ausência de reconhecimento do objeto.
 
-Em relação ao YOLO8, destaca-se a identificação de diferentes classes de objetos, incluindo
-carro, motocicleta e pessoa, na imagem capturada pelo retrovisor central de um veículo. As
-predições apresentaram níveis elevados de confiança, evidenciando a capacidade do modelo de
-reconhecer objetos mesmo em condições de visualização menos convencionais. Esse resultado é
-particularmente relevante por demonstrar que o modelo pode identificar diferentes categorias
-em uma região visualmente restrita, embora a confiança da predição, isoladamente, não seja
-suficiente para comprovar a precisão da localização ou a correção da detecção.
+O segundo falso positivo do Faster R-CNN ocorreu na borda esquerda da imagem, onde o modelo detectou
+um carro com 63\% de confiança. Esse carro é visível na imagem, embora parcialmente cortado pela
+borda, mas não consta nas anotações reais (\textit{ground truth}). A detecção foi, portanto,
+visualmente correta, e o erro contabilizado decorreu da ausência da anotação.
 
-Quanto ao SSD, observa-se um comportamento distinto em relação ao tamanho e à distância dos
-objetos. Nas amostras analisadas, objetos maiores e mais evidentes apresentaram níveis de
-confiança elevados, entre 89\% e 100\%. Em contrapartida, objetos menores ou mais distantes
-demonstraram maior dificuldade de identificação, com níveis de confiança inferiores ou
-ausência de detecções. Esse comportamento é compatível com uma das limitações observadas em
-detectores dessa categoria, uma vez que a identificação de objetos pequenos pode ser
-prejudicada pela redução de informações espaciais durante o processamento das imagens. Assim,
-os resultados visuais indicam que o desempenho do SSD varia conforme as características dos
-objetos e as condições em que aparecem na cena.
+Os resultados da cena acompanharam os das matrizes de confusão da Seção~\ref{subsec:matriz-confusao}.
+A proporção de objetos detectados foi de 10 em 11 no Faster R-CNN, 7 em 11 no YOLO8 e 3 em 11 no SSD,
+a mesma ordem do \textit{Recall} no conjunto de testes, de 82,39\%, 60,10\% e 24,90\%. Também não
+houve troca entre classes, o que confirma que os erros se concentraram na detecção e na localização
+dos objetos. O Faster R-CNN, por sua vez, foi o modelo com mais falsos positivos na cena, em
+concordância com a sua menor Precisão.
 
-Por sua vez, o Faster R-CNN apresentou uma particularidade relevante ao identificar um
-automóvel que não possuía uma anotação correspondente no \textit{ground truth} utilizado na
-comparação. Esse caso demonstra a importância de analisar individualmente as predições dos
-modelos, uma vez que nem todas as detecções aparentemente corretas estão necessariamente
-representadas nas anotações de referência. Embora essas detecções demonstrem a capacidade do
-modelo de reconhecer objetos não contemplados pelo gabarito, a ausência de anotações pode
-afetar negativamente a avaliação de seu desempenho. Isso ocorre porque, durante o cálculo da
-precisão, uma detecção correta que não encontra uma anotação correspondente pode ser
-contabilizada como falso positivo. Dessa forma, os resultados reforçam a importância de
-complementar as métricas quantitativas com análises qualitativas das detecções, permitindo
-identificar particularidades do comportamento dos modelos que nem sempre são evidenciadas
-exclusivamente pelos indicadores numéricos.
+Em síntese, a inspeção visual mostrou em quais situações as diferenças entre os modelos ocorreram. Em
+objetos próximos e visíveis, os três foram equivalentes. Em objetos pequenos ou parcialmente
+encobertos, o Faster R-CNN manteve a detecção, o YOLO8 perdeu parte dos objetos e o SSD perdeu a
+maioria. Essa análise qualitativa ilustrou, em uma cena, o comportamento que as métricas quantitativas
+resumem em valores médios. As duas abordagens são, portanto, complementares. As métricas quantitativas
+sustentam a comparação de desempenho entre os modelos, enquanto a análise qualitativa ajuda a
+compreender a origem dos acertos e dos erros.
